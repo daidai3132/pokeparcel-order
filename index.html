@@ -80,7 +80,7 @@ h2{margin:22px 16px 10px;display:flex;align-items:center;gap:8px;font-size:18px;
 .bar .t b{color:var(--gold);font-size:22px;font-weight:900;display:block;line-height:1.1}
 .bar .bt{display:flex;gap:8px}
 .bar button{height:50px;border:0;border-radius:12px;font-weight:900;font-size:16px}
-.red{flex:2;background:var(--red);color:#fff}.wa{flex:1;background:var(--wa);color:#fff}
+.red{flex:1;background:var(--red);color:#fff}.wa{flex:1;background:var(--wa);color:#fff}
 .bar button:disabled{opacity:.35}
 body.empty .bar{display:none}
 body.empty{padding-bottom:30px}
@@ -94,8 +94,13 @@ body.empty{padding-bottom:30px}
 .sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.62)}
 .sheet .in{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#12100b;border-top:2px solid var(--gold);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 10px;font-size:18px;font-weight:900;color:var(--gold)}
-.sheet .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #2a2418}
-.sheet .ln span:last-child{white-space:nowrap;color:var(--gold);font-weight:700}
+.sheet .ln{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:8px 0;border-bottom:1px solid #2a2418}
+.sheet .ln .nm2{flex:1;min-width:0;line-height:1.35}
+.sheet .ln .nm2 small{display:block;color:var(--gold);font-weight:700;font-size:13px;margin-top:2px}
+.sheet .ln .rm{flex:none;width:34px;height:34px;border:1px solid #4a3d1c;border-radius:8px;background:none;color:var(--sub);font-size:15px}
+.bar .t{cursor:pointer}
+.bar .lk{display:inline-block;margin-top:3px;color:var(--gold);font-weight:700;font-size:12.5px;text-decoration:underline}
+.sheet .two{display:flex;gap:8px}.sheet .two .go{flex:1;font-size:15px}
 .sheet .sum{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 4px;font-weight:900}
 .sheet .sum b{font-size:22px;color:var(--gold)}
 .sheet .fxl{text-align:right;font-size:12.5px;color:var(--sub)}
@@ -126,7 +131,7 @@ const T = {
     barNote: '+ 배송비 · PayPal 수수료(5%) 별도', dm: '복사해서 DM으로', wa: 'WhatsApp',
     chk: '주문 내용 확인', total: '합계',
     n1: '가격은 참고용이며, 견적 시점에 바뀔 수 있어요.', n2: '결제는 엔화 기준이에요. 다른 통화는 참고용이에요.', n3: '배송비와 PayPal 수수료(5%)는 별도예요. Wise·MOIN은 수수료 없음.',
-    goDm: 'OK, 복사하고 DM 열기', goWa: 'OK, WhatsApp으로 보내기', back: '돌아가기',
+    goDm: 'OK, 복사하고 DM 열기', goWa: 'OK, WhatsApp으로 보내기', back: '돌아가기', list: '선택 목록 보기', rm: '삭제',
     copied: '복사했어요! DM에 붙여넣고 보내주세요.', copyFail: '복사가 안 됐어요. 아래 내용을 길게 눌러 복사해 주세요.',
     single: '싱글 카드는 DM으로 카드 링크를 보내주세요.', load: '가격을 불러오는 중…', fail: '가격을 불러오지 못했어요. DM으로 물어봐 주세요.',
     hi: '안녕하세요! 주문하고 싶어요 🙏', tline: (b, y) => `합계 ${b}박스 / ${y} (상품가만 · 배송비·PayPal 수수료 별도)`,
@@ -140,7 +145,7 @@ const T = {
     barNote: '+ shipping · PayPal fee (5%) extra', dm: 'Copy & open DM', wa: 'WhatsApp',
     chk: 'Check your order', total: 'Total',
     n1: 'Prices are a guide and may change at the time of your quote.', n2: 'Charged in JPY. Other currencies are estimates.', n3: 'Shipping and PayPal fee (5%) are extra. Wise has no fee.',
-    goDm: 'OK, copy & open DM', goWa: 'OK, send on WhatsApp', back: 'Back',
+    goDm: 'OK, copy & open DM', goWa: 'OK, send on WhatsApp', back: 'Back', list: 'View my list', rm: 'Remove',
     copied: 'Copied! Paste it in our DM and send.', copyFail: 'Could not copy. Long-press the text below to copy it.',
     single: 'For single cards, send us the card links in DM.', load: 'Loading prices…', fail: 'Could not load prices. Please ask us in DM.',
     hi: 'Hi! I would like to order 🙏', tline: (b, y) => `Total ${b} boxes / ${y} (items only · shipping & PayPal fee extra)`,
@@ -154,7 +159,7 @@ const T = {
     barNote: '+ 送料・PayPal手数料(5%)は別', dm: 'コピーしてDMへ', wa: 'WhatsApp',
     chk: '注文内容の確認', total: '合計',
     n1: '価格は目安です。お見積もりの時点で変わることがあります。', n2: 'お支払いは円で計算します。ほかの通貨は目安です。', n3: '送料とPayPal手数料(5%)は別です。Wise・MOINは手数料なし。',
-    goDm: 'OK、コピーしてDMを開く', goWa: 'OK、WhatsAppで送る', back: '戻る',
+    goDm: 'OK、コピーしてDMを開く', goWa: 'OK、WhatsAppで送る', back: '戻る', list: '選んだ商品を見る', rm: '削除',
     copied: 'コピーしました！DMに貼って送ってください。', copyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。',
     single: 'シングルカードは、DMでカードのリンクを送ってください。', load: '価格を読み込み中…', fail: '価格を読み込めませんでした。DMでお問い合わせください。',
     hi: 'こんにちは！注文したいです🙏', tline: (b, y) => `合計 ${b}箱 / ${y}（商品代のみ・送料とPayPal手数料は別）`,
@@ -168,7 +173,7 @@ const T = {
     barNote: '+ 運費 · PayPal 手續費 (5%) 另計', dm: '複製並開啟私訊', wa: 'WhatsApp',
     chk: '確認訂單內容', total: '合計',
     n1: '價格僅供參考，報價時可能會有變動。', n2: '以日圓計價付款，其他幣別僅供參考。', n3: '運費與 PayPal 手續費 (5%) 另計。Wise 無手續費。',
-    goDm: 'OK，複製並開啟私訊', goWa: 'OK，用 WhatsApp 傳送', back: '返回',
+    goDm: 'OK，複製並開啟私訊', goWa: 'OK，用 WhatsApp 傳送', back: '返回', list: '查看已選商品', rm: '刪除',
     copied: '已複製！請貼到私訊後傳送。', copyFail: '無法複製，請長按下方文字複製。',
     single: '單卡請在私訊傳卡片連結給我們。', load: '價格讀取中…', fail: '無法讀取價格，請私訊詢問。',
     hi: '您好！我想訂購 🙏', tline: (b, y) => `合計 ${b} 盒 / ${y}（僅商品價 · 運費與 PayPal 手續費另計）`,
@@ -281,7 +286,8 @@ const vlabel = (l, lang) => l.two ? ' / ' + (l.v === 'n' ? T[lang].no : T[lang].
 // ===== 注文文 =====
 // 有吉さんの決め（12/28）：商品と数だけ・いつも英語（あいさつ・値段・時刻・目印なし）
 function orderText() {
-  return lines().map(l => `${l.i.n}${vlabel(l, 'en')} × ${l.n}`).join('\n');
+  // 12/28 数を先頭（スマホで折り返しても数が左にそろう）・シュリンクありは書かず、なしだけ No shrink・商品ごとに1行空ける
+  return lines().map(l => `${l.n} × ${l.i.n}${l.two && l.v === 'n' ? ' / No shrink' : ''}`).join('\n\n');
 }
 
 // ===== 画面 =====
@@ -348,7 +354,7 @@ function render() {
 function renderBar() {
   const L = t(), { b, s } = totals(), f = fx(s);
   document.getElementById('bar').innerHTML =
-    `<div class="t"><span>${b} ${esc(L.box)} · ${esc(L.items)}<small>${esc(L.barNote)}</small></span><span class="r"><b class="yen">${yen(s)}</b>${f ? `<small class="yen">≈ ${f}</small>` : ''}</span></div>` +
+    `<div class="t" data-list role="button"><span>${b} ${esc(L.box)} · ${esc(L.items)}<small>${esc(L.barNote)}</small><span class="lk">▲ ${esc(L.list)}</span></span><span class="r"><b class="yen">${yen(s)}</b>${f ? `<small class="yen">≈ ${f}</small>` : ''}</span></div>` +
     `<div class="bt"><button class="red" data-go="dm"${b ? '' : ' disabled'}>${esc(L.dm)}</button><button class="wa" data-go="wa"${b && S.data && S.data.wa ? '' : ' disabled'}>${esc(L.wa)}</button></div>`;
 }
 // 数を変えたとき：画面全体を作り直さず、その欄と下の帯だけ直す（入力中のキーボードを閉じない）
@@ -364,20 +370,44 @@ function refreshKey(k) {
   const id = k.slice(0, -1);
   document.querySelectorAll(`.c[data-id="${id}"]`).forEach(el => el.classList.toggle('has', !!(q(id + 'y') || q(id + 'n'))));
   renderBar();
+  refreshSheet(k);
 }
 
 // ===== 確認の画面 =====
+// 選んだ商品の一覧＝送る前の確認（1枚）。ここで数を変えたり消したりできる
 function openSheet(kind) {
-  const L = t(), { b, s } = totals(), f = fx(s);
-  if (!b) return;
+  if (!totals().b) return;
   S.sheet = kind;
-  const rows = lines().map(l => `<div class="ln"><span>${esc(l.i.n + vlabel(l, S.lang))} ×${l.n}</span><span class="yen">${yen(l.p * l.n)}</span></div>`).join('');
-  document.getElementById('sheetIn').innerHTML =
-    `<h3>${esc(L.chk)}</h3>${rows}<div class="sum"><span>${esc(L.total)} · ${b} ${esc(L.box)}</span><b class="yen">${yen(s)}</b></div>${f ? `<div class="fxl yen">≈ ${f}</div>` : ''}` +
-    `<ul><li>${esc(L.n1)}</li><li>${esc(L.n2)}</li><li>${esc(L.n3)}</li></ul>` +
-    `<button class="go ${kind === 'wa' ? 'wa' : 'red'}" data-ok="${kind}">${esc(kind === 'wa' ? L.goWa : L.goDm)}</button><button class="x" data-close>${esc(L.back)}</button>` +
-    `<textarea id="fallback" readonly style="display:none;width:100%;height:160px;margin-top:10px;background:#0d0c09;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px"></textarea>`;
+  renderSheet();
   document.getElementById('sheet').classList.add('on');
+}
+function renderSheet() {
+  const L = t(), { b, s } = totals(), f = fx(s), kind = S.sheet;
+  if (!b) { closeSheet(); return; }
+  const rows = lines().map(l => { const k = key(l.i.id, l.v);
+    return `<div class="ln" data-ln="${k}"><div class="nm2">${esc(l.i.n + vlabel(l, S.lang))}<small class="yen" data-lp="${k}">${yen(l.p * l.n)}</small></div>${stepper(k)}<button class="rm" data-rm="${k}" aria-label="${esc(L.rm)}">✕</button></div>`; }).join('');
+  const wa = S.data && S.data.wa;
+  const btn = kind === 'wa' ? `<button class="go wa" data-ok="wa">${esc(L.goWa)}</button>`
+    : kind === 'dm' ? `<button class="go red" data-ok="dm">${esc(L.goDm)}</button>`
+    : `<div class="two"><button class="go red" data-ok="dm">${esc(L.dm)}</button>${wa ? `<button class="go wa" data-ok="wa">${esc(L.wa)}</button>` : ''}</div>`;
+  document.getElementById('sheetIn').innerHTML =
+    `<h3>${esc(L.chk)}</h3><div id="shRows">${rows}</div><div class="sum"><span id="shB">${esc(L.total)} · ${b} ${esc(L.box)}</span><b class="yen" id="shS">${yen(s)}</b></div><div class="fxl yen" id="shF">${f ? '≈ ' + f : ''}</div>` +
+    `<ul><li>${esc(L.n1)}</li><li>${esc(L.n2)}</li><li>${esc(L.n3)}</li></ul>` + btn +
+    `<button class="x" data-close>${esc(L.back)}</button>` +
+    `<textarea id="fallback" readonly style="display:none;width:100%;height:160px;margin-top:10px;background:#0d0c09;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px"></textarea>`;
+}
+// 一覧を開いたまま数を変えたとき：入力中は欄を作り直さず、金額だけ直す
+function refreshSheet(k) {
+  if (!S.sheet) return;
+  const typing = document.activeElement && document.activeElement.matches('#sheetIn input.q');
+  const row = document.querySelector(`#sheetIn [data-ln="${k}"]`);
+  if (!typing && (!q(k) || !row)) { renderSheet(); return; }
+  const L = t(), { b, s } = totals(), f = fx(s);
+  const l = lines().find(x => key(x.i.id, x.v) === k);
+  const lp = document.querySelector(`#sheetIn [data-lp="${k}"]`); if (lp) lp.textContent = l ? yen(l.p * l.n) : yen(0);
+  const e1 = document.getElementById('shB'); if (e1) e1.textContent = `${L.total} · ${b} ${L.box}`;
+  const e2 = document.getElementById('shS'); if (e2) e2.textContent = yen(s);
+  const e3 = document.getElementById('shF'); if (e3) e3.textContent = f ? '≈ ' + f : '';
 }
 function closeSheet() { document.getElementById('sheet').classList.remove('on'); S.sheet = null; }
 async function copyText(s) {
@@ -400,17 +430,30 @@ async function go(kind) {
   const ok = await copyText(text);
   if (!ok) { const fb = document.getElementById('fallback'); fb.value = text; fb.style.display = 'block'; fb.focus(); fb.select(); toast(L.copyFail); return; }
   toast(L.copied);
-  const ig = (S.data && S.data.ig) || '';
+  const ig = igFor();
   setTimeout(() => { closeSheet(); if (ig) location.href = 'https://ig.me/m/' + encodeURIComponent(ig); }, 900);
 }
 
+// DMの宛先：プロフィールのリンクの最後の印で分ける（?a=hktw → 香港・台湾のアカウント）。言語を変えても変えない
+const IG_BY_MARK = { hktw: 'pokeparcel.hktw' };
+function acctMark() {
+  try {
+    const m = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
+    if (m && IG_BY_MARK[m]) { sessionStorage.setItem('ppo_acct', m); return m; }
+    return sessionStorage.getItem('ppo_acct') || '';
+  } catch (e) { return ''; }
+}
+function igFor() { const m = acctMark(); return (m && IG_BY_MARK[m]) || (S.data && S.data.ig) || ''; }
+
 // ===== 操作 =====
 document.addEventListener('click', e => {
-  const el = e.target.closest('button,[data-close]');
+  const el = e.target.closest('button,[data-close],[data-list]');
   if (!el) return;
   if (el.dataset.lang) { S.lang = el.dataset.lang; localStorage.setItem('ppo_lang', S.lang); render(); return; }
   if (el.dataset.k && el.dataset.d) { const k = el.dataset.k; setQ(k, q(k) + Number(el.dataset.d)); refreshKey(k); return; }
   if (el.dataset.go) { openSheet(el.dataset.go); return; }
+  if (el.hasAttribute('data-list')) { openSheet('list'); return; }
+  if (el.dataset.rm) { const k = el.dataset.rm; setQ(k, 0); refreshKey(k); return; }
   if (el.dataset.ok) { go(el.dataset.ok); return; }
   if (el.hasAttribute('data-close')) { closeSheet(); return; }
 });
@@ -427,7 +470,7 @@ try { S.cart = JSON.parse(sessionStorage.getItem('ppo_cart') || '{}') || {}; } c
 render();
 load();
 // テスト用に外から見えるようにする
-window.PPO_TEST = { S, T, pickLang, pickCur, tidy, norm, orderText, lines, totals, setQ, fx, render };
+window.PPO_TEST = { S, T, pickLang, pickCur, tidy, norm, orderText, lines, totals, setQ, fx, render, igFor };
 </script>
 </body>
 </html>
