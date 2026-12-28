@@ -279,15 +279,9 @@ function totals() { let b = 0, s = 0; lines().forEach(l => { b += l.n; s += l.n 
 const vlabel = (l, lang) => l.two ? ' / ' + (l.v === 'n' ? T[lang].no : T[lang].yes) : '';
 
 // ===== 注文文 =====
+// 有吉さんの決め（12/28）：商品と数だけ・いつも英語（あいさつ・値段・時刻・目印なし）
 function orderText() {
-  const L = t(), { b, s } = totals();
-  const rows = lines().map(l => `• ${l.i.n}${vlabel(l, S.lang)} ×${l.n} (${yen(l.p)})`);
-  const out = [L.hi, '', ...rows, '', L.tline(b, yen(s))];
-  const f = fx(s);
-  if (f) out.push(L.fxline(f));
-  if (S.data && S.data.at) out.push(L.pline(S.data.at));
-  out.push('#PL');
-  return out.join('\n');
+  return lines().map(l => `${l.i.n}${vlabel(l, 'en')} × ${l.n}`).join('\n');
 }
 
 // ===== 画面 =====
@@ -308,6 +302,10 @@ function optsGrid(i) {
   const L = t();
   const one = (v, p) => `<div class="opt"><div>${i.no ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}<span class="pr yen">${yen(p)}</span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}</div>${stepper(key(i.id, v))}</div>`;
   return one('y', i.y) + (i.no ? one('n', i.no) : '');
+}
+function imgErr(el) {
+  if (!el.dataset.retry) { el.dataset.retry = '1'; setTimeout(() => { el.src = el.src.split('&r=')[0] + '&r=' + Date.now(); }, 1200); return; }
+  el.onerror = null; el.src = 'logo.png'; el.style.objectFit = 'contain'; el.style.background = '#14120d';
 }
 const img = id => (window.PPO && PPO.img ? PPO.img : 'https://www.silenthillksk.fun/silenthill_product_image.php?item_id=') + encodeURIComponent(id);
 
@@ -333,13 +331,13 @@ function render() {
     const rec = S.data.rec.map(id => byId[id]).filter(Boolean);
     if (rec.length) {
       h += `<h2><span class="tag"><span>${esc(L.rec)}</span></span> ${esc(L.recH)}</h2>`;
-      rec.forEach(i => { h += `<div class="rc"><span class="tag rib"><span>${esc(L.rec)}</span></span><div class="hd"><img src="${img(i.id)}" alt="" loading="lazy"><div class="nm">${esc(i.n)}</div></div>${optsRec(i)}</div>`; });
+      rec.forEach(i => { h += `<div class="rc"><span class="tag rib"><span>${esc(L.rec)}</span></span><div class="hd"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div></div>${optsRec(i)}</div>`; });
     }
     [['ポケモン', L.poke], ['ワンピース', L.op], ['その他', L.etc]].forEach(([ch, name]) => {
       const list = S.data.items.filter(i => i.ch === ch);
       if (!list.length) return;
       h += `<h2>${esc(name)}</h2><div class="grid">`;
-      list.forEach(i => { const has = q(key(i.id, 'y')) || q(key(i.id, 'n')); h += `<div class="c${has ? ' has' : ''}" data-id="${esc(i.id)}"><img src="${img(i.id)}" alt="" loading="lazy"><div class="nm">${esc(i.n)}</div>${optsGrid(i)}</div>`; });
+      list.forEach(i => { const has = q(key(i.id, 'y')) || q(key(i.id, 'n')); h += `<div class="c${has ? ' has' : ''}" data-id="${esc(i.id)}"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div>${optsGrid(i)}</div>`; });
       h += `</div>`;
     });
     h += `<div class="note">${esc(L.single)}<br>${esc(L.n1)}<br>${esc(L.n2)}</div>`;
