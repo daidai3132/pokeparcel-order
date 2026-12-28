@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0907">
+<title>PokeParcel JP · Order list</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--bg:#0a0907;--card:#14120d;--line:#5a4a20;--gold:#f2c14e;--sub:#cfc8b8;--txt:#fff;--red:#d7261e;--wa:#25D366}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt)}
+body{font-family:'Noto Sans KR','Noto Sans TC',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:150px}
+:lang(zh-Hant) body,body:lang(zh-Hant){font-family:'Noto Sans TC','Noto Sans KR',system-ui,sans-serif}
+button,input,select{font-family:inherit}
+.yen{font-variant-numeric:tabular-nums}
+/* 上の帯：言語と通貨 */
+.tools{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:8px 12px;background:rgba(10,9,7,.94);border-bottom:1px solid #2a2418;backdrop-filter:blur(6px)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--sub);font-size:13px;font-weight:700;padding:7px 11px;min-width:40px}
+.seg button.on{background:var(--gold);color:#111}
+.cur{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--txt);font-size:13px;font-weight:700;padding:7px 26px 7px 12px;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+/* 頭 */
+.top{display:flex;flex-direction:column;align-items:center;padding:20px 16px 6px}
+.top img{width:84px;height:84px}
+.top b{font-size:27px;font-weight:900;color:var(--gold);text-shadow:0 2px 0 #000;margin-top:4px}
+.top span{font-size:12.5px;color:#eee;letter-spacing:1px}
+.ttl{margin:14px 16px 4px;padding:12px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:6px;text-align:center}
+.ttl h1{margin:0;font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 3px 0 #000}
+.ttl p{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
+.steps{display:flex;gap:6px;margin:14px 16px 0}
+.steps div{flex:1;background:var(--card);border:1px solid #4a3d1c;border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.35;color:#eee}
+.steps i{display:block;font-style:normal;color:var(--gold);font-weight:900;font-size:15px}
+h2{margin:22px 16px 10px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;padding:4px 14px;transform:skewX(-14deg)}
+.tag>span{display:inline-block;transform:skewX(14deg)}
+/* おすすめ */
+.rc{position:relative;margin:0 16px 14px;padding:14px;border:2px solid var(--gold);border-radius:10px;background:var(--card)}
+.rc .hd{display:flex;gap:12px;align-items:center}
+.rc img{width:80px;height:80px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
+.rc .nm{font-weight:900;font-size:17px;line-height:1.3}
+.rc .rib{position:absolute;top:-12px;right:12px;font-size:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.lab{font-size:12px;color:#e9dcc0;font-weight:700;display:block;margin-bottom:2px;white-space:nowrap}
+.ptag{display:inline-block;padding:3px 12px;transform:skewX(-14deg);background:var(--bg);border:1.5px solid var(--gold);color:var(--gold);font-weight:900;font-size:19px}
+.ptag>span{display:inline-block;transform:skewX(14deg)}
+.fx{display:block;font-size:11.5px;color:var(--sub);margin-top:3px}
+/* 一覧 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.c{border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--card);display:flex;flex-direction:column}
+.c img{width:100%;height:92px;object-fit:contain;background:#fff;border-radius:6px}
+.c .nm{font-size:13px;font-weight:800;margin:6px 0 2px;line-height:1.3;flex:1}
+.c .opt{margin-top:6px;gap:4px}
+.c .pr{font-size:14px;color:var(--gold);font-weight:900}
+.c .lab{font-size:10.5px;margin:0}
+.c .fx{font-size:10.5px;margin-top:1px}
+.c.has{border-color:var(--gold)}
+/* 数の欄 */
+.st{display:flex;align-items:center;gap:4px;flex:none}
+.b{width:34px;height:34px;border-radius:8px;border:1.5px solid #6b5a2c;background:var(--card);color:#fff;font-size:19px;font-weight:900;padding:0;line-height:1}
+.b.p{background:var(--gold);border-color:var(--gold);color:#111}
+.q{width:38px;height:34px;border:1.5px solid #3a3222;border-radius:8px;background:#0d0c09;color:#fff;text-align:center;font-weight:900;font-size:16px;padding:0}
+.q:focus{outline:none;border-color:var(--gold)}
+.q.n{border-color:var(--gold);color:var(--gold)}
+.rc .b{width:38px;height:38px}.rc .q{width:44px;height:38px;font-size:17px}
+.c .b{width:30px;height:30px;font-size:16px;border-radius:7px}.c .q{width:32px;height:30px;font-size:14px;border-radius:7px}
+.note{margin:22px 16px 0;padding:12px 14px;border:1px solid #3a3222;border-radius:10px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.note b{color:var(--gold)}
+.msg{margin:30px 16px;padding:16px;border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--sub);line-height:1.7}
+/* 下の帯 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,9,7,.97);padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.bar .t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.bar .t span{font-size:13px;color:var(--sub);line-height:1.45}
+.bar .t small{display:block;font-size:11px;opacity:.8}
+.bar .t .r{text-align:right}
+.bar .t b{color:var(--gold);font-size:22px;font-weight:900;display:block;line-height:1.1}
+.bar .bt{display:flex;gap:8px}
+.bar button{height:50px;border:0;border-radius:12px;font-weight:900;font-size:16px}
+.red{flex:2;background:var(--red);color:#fff}.wa{flex:1;background:var(--wa);color:#fff}
+.bar button:disabled{opacity:.35}
+body.empty .bar{display:none}
+body.empty{padding-bottom:30px}
+.sw{display:inline-flex;flex:none}
+.b.add{width:40px;height:34px;border-radius:999px;font-size:20px}
+.rc .b.add{width:46px;height:38px}
+.c .b.add{width:36px;height:30px}
+/* 確認の画面 */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.sheet .in{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#12100b;border-top:2px solid var(--gold);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 10px;font-size:18px;font-weight:900;color:var(--gold)}
+.sheet .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #2a2418}
+.sheet .ln span:last-child{white-space:nowrap;color:var(--gold);font-weight:700}
+.sheet .sum{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 4px;font-weight:900}
+.sheet .sum b{font-size:22px;color:var(--gold)}
+.sheet .fxl{text-align:right;font-size:12.5px;color:var(--sub)}
+.sheet ul{margin:14px 0;padding:12px 14px 12px 30px;border:1px solid #4a3d1c;border-radius:10px;background:var(--card);font-size:13px;line-height:1.7;color:#eee}
+.sheet .go{width:100%;height:54px;border:0;border-radius:12px;font-weight:900;font-size:17px;margin-top:4px}
+.sheet .x{width:100%;height:44px;border:0;background:none;color:var(--sub);font-size:14px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--gold);color:#111;font-weight:900;padding:12px 18px;border-radius:999px;z-index:60;display:none;max-width:90vw;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<div class="tools">
+  <div class="seg" id="langs"></div>
+  <select class="cur" id="cur" aria-label="currency"></select>
+</div>
+<div id="root"></div>
+<div class="bar" id="bar"></div>
+<div class="sheet" id="sheet"><div class="bg" data-close></div><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+// ===== 言葉 =====
+const T = {
+  ko: {
+    sub: '일본판 미개봉 BOX · Japan → Worldwide', h1: '주문표 · ORDER', asof: '가격 기준',
+    s1: '＋로 선택', s2: '내용 확인', s3: 'DM에 붙여넣기',
+    rec: '추천', recH: '지금 추천 BOX', poke: '포켓몬', op: '원피스', etc: '그 외',
+    yes: '슈링크 있음', no: '슈링크 없음', box: '박스', items: '상품가',
+    barNote: '+ 배송비 · PayPal 수수료(5%) 별도', dm: '복사해서 DM으로', wa: 'WhatsApp',
+    chk: '주문 내용 확인', total: '합계',
+    n1: '가격은 참고용이며, 견적 시점에 바뀔 수 있어요.', n2: '결제는 엔화 기준이에요. 다른 통화는 참고용이에요.', n3: '배송비와 PayPal 수수료(5%)는 별도예요. Wise·MOIN은 수수료 없음.',
+    goDm: 'OK, 복사하고 DM 열기', goWa: 'OK, WhatsApp으로 보내기', back: '돌아가기',
+    copied: '복사했어요! DM에 붙여넣고 보내주세요.', copyFail: '복사가 안 됐어요. 아래 내용을 길게 눌러 복사해 주세요.',
+    single: '싱글 카드는 DM으로 카드 링크를 보내주세요.', load: '가격을 불러오는 중…', fail: '가격을 불러오지 못했어요. DM으로 물어봐 주세요.',
+    hi: '안녕하세요! 주문하고 싶어요 🙏', tline: (b, y) => `합계 ${b}박스 / ${y} (상품가만 · 배송비·PayPal 수수료 별도)`,
+    fxline: v => `≈ ${v} (결제는 엔화 기준 · 참고용)`, pline: t => `가격 기준 ${t} · 견적 시 바뀔 수 있어요`
+  },
+  en: {
+    sub: 'Sealed Japanese BOX · Japan → Worldwide', h1: 'ORDER LIST', asof: 'Prices as of',
+    s1: 'Tap ＋ to pick', s2: 'Check', s3: 'Paste in our chat',
+    rec: 'PICK', recH: 'Recommended', poke: 'Pokémon', op: 'ONE PIECE', etc: 'Others',
+    yes: 'With shrink', no: 'No shrink', box: 'boxes', items: 'items',
+    barNote: '+ shipping · PayPal fee (5%) extra', dm: 'Copy & open DM', wa: 'WhatsApp',
+    chk: 'Check your order', total: 'Total',
+    n1: 'Prices are a guide and may change at the time of your quote.', n2: 'Charged in JPY. Other currencies are estimates.', n3: 'Shipping and PayPal fee (5%) are extra. Wise has no fee.',
+    goDm: 'OK, copy & open DM', goWa: 'OK, send on WhatsApp', back: 'Back',
+    copied: 'Copied! Paste it in our DM and send.', copyFail: 'Could not copy. Long-press the text below to copy it.',
+    single: 'For single cards, send us the card links in DM.', load: 'Loading prices…', fail: 'Could not load prices. Please ask us in DM.',
+    hi: 'Hi! I would like to order 🙏', tline: (b, y) => `Total ${b} boxes / ${y} (items only · shipping & PayPal fee extra)`,
+    fxline: v => `≈ ${v} (charged in JPY · estimate)`, pline: t => `Prices as of ${t} JST · may change at quote`
+  },
+  ja: {
+    sub: '日本の未開封BOX · Japan → Worldwide', h1: '注文表 · ORDER', asof: '価格の時刻',
+    s1: '＋で選ぶ', s2: '内容を確認', s3: 'DMに貼る',
+    rec: 'おすすめ', recH: 'いまのおすすめBOX', poke: 'ポケモン', op: 'ワンピース', etc: 'その他',
+    yes: 'シュリンクあり', no: 'シュリンクなし', box: '箱', items: '商品代',
+    barNote: '+ 送料・PayPal手数料(5%)は別', dm: 'コピーしてDMへ', wa: 'WhatsApp',
+    chk: '注文内容の確認', total: '合計',
+    n1: '価格は目安です。お見積もりの時点で変わることがあります。', n2: 'お支払いは円で計算します。ほかの通貨は目安です。', n3: '送料とPayPal手数料(5%)は別です。Wise・MOINは手数料なし。',
+    goDm: 'OK、コピーしてDMを開く', goWa: 'OK、WhatsAppで送る', back: '戻る',
+    copied: 'コピーしました！DMに貼って送ってください。', copyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。',
+    single: 'シングルカードは、DMでカードのリンクを送ってください。', load: '価格を読み込み中…', fail: '価格を読み込めませんでした。DMでお問い合わせください。',
+    hi: 'こんにちは！注文したいです🙏', tline: (b, y) => `合計 ${b}箱 / ${y}（商品代のみ・送料とPayPal手数料は別）`,
+    fxline: v => `≈ ${v}（お支払いは円で計算・目安）`, pline: t => `価格の時刻 ${t}・お見積もりで変わることがあります`
+  },
+  zh: {
+    sub: '日版未拆封 BOX · Japan → Worldwide', h1: '訂購表 · ORDER', asof: '價格時間',
+    s1: '按＋選擇', s2: '確認', s3: '貼到私訊',
+    rec: '推薦', recH: '本日推薦 BOX', poke: '寶可夢', op: '航海王', etc: '其他',
+    yes: '有膜', no: '無膜', box: '盒', items: '商品價',
+    barNote: '+ 運費 · PayPal 手續費 (5%) 另計', dm: '複製並開啟私訊', wa: 'WhatsApp',
+    chk: '確認訂單內容', total: '合計',
+    n1: '價格僅供參考，報價時可能會有變動。', n2: '以日圓計價付款，其他幣別僅供參考。', n3: '運費與 PayPal 手續費 (5%) 另計。Wise 無手續費。',
+    goDm: 'OK，複製並開啟私訊', goWa: 'OK，用 WhatsApp 傳送', back: '返回',
+    copied: '已複製！請貼到私訊後傳送。', copyFail: '無法複製，請長按下方文字複製。',
+    single: '單卡請在私訊傳卡片連結給我們。', load: '價格讀取中…', fail: '無法讀取價格，請私訊詢問。',
+    hi: '您好！我想訂購 🙏', tline: (b, y) => `合計 ${b} 盒 / ${y}（僅商品價 · 運費與 PayPal 手續費另計）`,
+    fxline: v => `≈ ${v}（以日圓計價 · 僅供參考）`, pline: t => `價格時間 ${t} · 報價時可能變動`
+  }
+};
+const LANGS = [['ko', '한국어'], ['en', 'EN'], ['zh', '中文'], ['ja', '日本語']];
+const CURS = ['JPY', 'KRW', 'USD', 'EUR', 'GBP', 'AUD', 'NZD', 'CAD', 'HKD', 'TWD', 'CNY'];
+const SYM = { JPY: '¥', KRW: '₩', USD: 'US$', EUR: '€', GBP: '£', AUD: 'A$', NZD: 'NZ$', CAD: 'C$', HKD: 'HK$', TWD: 'NT$', CNY: 'CN¥' };
+const DEC0 = { JPY: 1, KRW: 1, TWD: 1 };
+
+// ===== 言語と通貨の最初の選び方（スマホの設定から） =====
+function pickLang(list) {
+  for (const l of list) {
+    const s = String(l || '').toLowerCase();
+    if (s.startsWith('ko')) return 'ko';
+    if (s.startsWith('zh')) return 'zh';
+    if (s.startsWith('en')) return 'en';
+    if (s.startsWith('ja')) return 'ja';
+  }
+  return 'en';
+}
+function pickCur(list) {
+  const s = String(list[0] || '').toLowerCase();
+  const reg = (s.split('-')[1] || '').toUpperCase();
+  const byReg = { KR: 'KRW', US: 'USD', GB: 'GBP', AU: 'AUD', NZ: 'NZD', CA: 'CAD', HK: 'HKD', TW: 'TWD', CN: 'CNY', SG: 'USD', JP: 'JPY' };
+  const euro = ['DE', 'FR', 'ES', 'IT', 'NL', 'BE', 'AT', 'IE', 'PT', 'FI', 'GR', 'LU', 'SK', 'SI', 'EE', 'LV', 'LT', 'MT', 'CY', 'HR'];
+  if (byReg[reg]) return byReg[reg];
+  if (euro.includes(reg)) return 'EUR';
+  if (s.startsWith('ko')) return 'KRW';
+  if (s.startsWith('ja')) return 'JPY';
+  if (s.startsWith('zh-hant')) return 'HKD';
+  if (s.startsWith('zh')) return 'TWD';
+  if (/^(de|fr|es|it|nl|pt|fi|el)\b/.test(s)) return 'EUR';
+  return 'USD';
+}
+
+// ===== 状態 =====
+const navList = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+const qs = new URLSearchParams(location.search);
+const S = {
+  lang: qs.get('lang') || localStorage.getItem('ppo_lang') || pickLang(navList),
+  cur: qs.get('cur') || localStorage.getItem('ppo_cur') || pickCur(navList),
+  data: null, cart: {}, sheet: null
+};
+if (!T[S.lang]) S.lang = 'en';
+const t = () => T[S.lang];
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const unent = s => String(s || '').replace(/&#0*39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// 「Black Bolt(DX)[SV11B]」→「Black Bolt (DX) [SV11B]」
+const tidy = s => unent(s).replace(/\s*\(\s*/g, ' (').replace(/\s*\)\s*/g, ') ').replace(/\s*\[/g, ' [').replace(/\s+/g, ' ').replace(/\) \[/g, ') [').trim();
+const yen = n => '¥' + Number(n).toLocaleString('en-US');
+function fx(jpy) {
+  if (S.cur === 'JPY' || !S.data) return '';
+  const r = S.data.rates && S.data.rates[S.cur];
+  if (!r) return '';
+  const v = jpy * r;
+  return SYM[S.cur] + (DEC0[S.cur] ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+}
+
+// ===== データ =====
+function norm(d) {
+  const items = (d.items || []).filter(x => x && x.id && Number(x.y) > 0 && ['ポケモン', 'ワンピース', 'その他'].includes(x.ch))
+    .map(x => ({ id: String(x.id), n: tidy(x.n), ch: x.ch, y: Number(x.y), no: Number(x.no) > 0 ? Number(x.no) : 0 }));
+  const ids = new Set(items.map(x => x.id));
+  const rates = Object.assign({}, d.rates || {});
+  Object.keys(rates).forEach(k => { if (!(Number(rates[k]) > 0)) delete rates[k]; });
+  return { at: d.at || '', items, rates, rec: (d.rec || []).map(String).filter(id => ids.has(id)).slice(0, 3), wa: String(d.wa || '').replace(/[^\d]/g, ''), ig: String(d.ig || (window.PPO && PPO.ig) || '') };
+}
+async function load() {
+  const url = window.PPO && PPO.feed;
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    if (!d || !d.items || !d.items.length) throw new Error('empty');
+    S.data = norm(d);
+  } catch (e) {
+    S.data = null; S.err = String(e && e.message || e);
+  }
+  render();
+}
+
+// ===== カート =====
+const key = (id, v) => id + (v === 'n' ? 'n' : 'y');
+const q = k => S.cart[k] || 0;
+function setQ(k, n) {
+  n = Math.max(0, Math.min(999, Math.floor(Number(n) || 0)));
+  if (n) S.cart[k] = n; else delete S.cart[k];
+  try { sessionStorage.setItem('ppo_cart', JSON.stringify(S.cart)); } catch (e) {}
+}
+function lines() {
+  const out = [];
+  if (!S.data) return out;
+  S.data.items.forEach(i => {
+    ['y', 'n'].forEach(v => {
+      const n = q(key(i.id, v));
+      if (!n) return;
+      const p = v === 'n' ? i.no : i.y;
+      if (!p) return;
+      out.push({ i, v, n, p, two: !!i.no });
+    });
+  });
+  return out;
+}
+function totals() { let b = 0, s = 0; lines().forEach(l => { b += l.n; s += l.n * l.p; }); return { b, s }; }
+const vlabel = (l, lang) => l.two ? ' / ' + (l.v === 'n' ? T[lang].no : T[lang].yes) : '';
+
+// ===== 注文文 =====
+function orderText() {
+  const L = t(), { b, s } = totals();
+  const rows = lines().map(l => `• ${l.i.n}${vlabel(l, S.lang)} ×${l.n} (${yen(l.p)})`);
+  const out = [L.hi, '', ...rows, '', L.tline(b, yen(s))];
+  const f = fx(s);
+  if (f) out.push(L.fxline(f));
+  if (S.data && S.data.at) out.push(L.pline(S.data.at));
+  out.push('#PL');
+  return out.join('\n');
+}
+
+// ===== 画面 =====
+function stepper(k) { return `<span class="sw" data-sw="${k}">${stepIn(k)}</span>`; }
+function stepIn(k) {
+  const n = q(k);
+  if (!n) return `<button class="b p add" data-k="${k}" data-d="1" aria-label="+">＋</button>`;
+  return `<div class="st"><button class="b" data-k="${k}" data-d="-1" aria-label="-">−</button>` +
+    `<input class="q${n ? ' n' : ''}" data-k="${k}" type="text" inputmode="numeric" pattern="[0-9]*" value="${n}" aria-label="qty">` +
+    `<button class="b p" data-k="${k}" data-d="1" aria-label="+">＋</button></div>`;
+}
+function optsRec(i) {
+  const L = t();
+  const one = (v, p) => `<div class="opt"><div>${i.no ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}<span class="ptag yen"><span>${yen(p)}</span></span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}</div>${stepper(key(i.id, v))}</div>`;
+  return one('y', i.y) + (i.no ? one('n', i.no) : '');
+}
+function optsGrid(i) {
+  const L = t();
+  const one = (v, p) => `<div class="opt"><div>${i.no ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}<span class="pr yen">${yen(p)}</span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}</div>${stepper(key(i.id, v))}</div>`;
+  return one('y', i.y) + (i.no ? one('n', i.no) : '');
+}
+const img = id => (window.PPO && PPO.img ? PPO.img : 'https://www.silenthillksk.fun/silenthill_product_image.php?item_id=') + encodeURIComponent(id);
+
+function renderTools() {
+  document.getElementById('langs').innerHTML = LANGS.map(([k, n]) => `<button data-lang="${k}" class="${S.lang === k ? 'on' : ''}">${n}</button>`).join('');
+  const sel = document.getElementById('cur');
+  const have = c => c === 'JPY' || (S.data && S.data.rates[c]);
+  sel.innerHTML = CURS.filter(c => !S.data || have(c)).map(c => `<option value="${c}"${S.cur === c ? ' selected' : ''}>${c}</option>`).join('');
+  if (S.data && !have(S.cur)) { S.cur = 'USD' in S.data.rates ? 'USD' : 'JPY'; sel.value = S.cur; }
+}
+function render() {
+  const L = t();
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : S.lang;
+  document.body.classList.toggle('empty', !totals().b);
+  renderTools();
+  let h = `<div class="top"><img src="logo.png" alt=""><b>PokeParcel JP</b><span>${esc(L.sub)}</span></div>`;
+  h += `<div class="ttl"><h1>${esc(L.h1)}</h1><p>${S.data && S.data.at ? esc(L.asof + ' ' + S.data.at + (S.lang === 'en' ? ' JST' : '')) : ''}</p></div>`;
+  h += `<div class="steps"><div><i>1</i>${esc(L.s1)}</div><div><i>2</i>${esc(L.s2)}</div><div><i>3</i>${esc(L.s3)}</div></div>`;
+  if (!S.data) {
+    h += `<div class="msg">${esc(S.err ? L.fail : L.load)}</div>`;
+  } else {
+    const byId = {}; S.data.items.forEach(i => byId[i.id] = i);
+    const rec = S.data.rec.map(id => byId[id]).filter(Boolean);
+    if (rec.length) {
+      h += `<h2><span class="tag"><span>${esc(L.rec)}</span></span> ${esc(L.recH)}</h2>`;
+      rec.forEach(i => { h += `<div class="rc"><span class="tag rib"><span>${esc(L.rec)}</span></span><div class="hd"><img src="${img(i.id)}" alt="" loading="lazy"><div class="nm">${esc(i.n)}</div></div>${optsRec(i)}</div>`; });
+    }
+    [['ポケモン', L.poke], ['ワンピース', L.op], ['その他', L.etc]].forEach(([ch, name]) => {
+      const list = S.data.items.filter(i => i.ch === ch);
+      if (!list.length) return;
+      h += `<h2>${esc(name)}</h2><div class="grid">`;
+      list.forEach(i => { const has = q(key(i.id, 'y')) || q(key(i.id, 'n')); h += `<div class="c${has ? ' has' : ''}" data-id="${esc(i.id)}"><img src="${img(i.id)}" alt="" loading="lazy"><div class="nm">${esc(i.n)}</div>${optsGrid(i)}</div>`; });
+      h += `</div>`;
+    });
+    h += `<div class="note">${esc(L.single)}<br>${esc(L.n1)}<br>${esc(L.n2)}</div>`;
+  }
+  document.getElementById('root').innerHTML = h;
+  renderBar();
+}
+function renderBar() {
+  const L = t(), { b, s } = totals(), f = fx(s);
+  document.getElementById('bar').innerHTML =
+    `<div class="t"><span>${b} ${esc(L.box)} · ${esc(L.items)}<small>${esc(L.barNote)}</small></span><span class="r"><b class="yen">${yen(s)}</b>${f ? `<small class="yen">≈ ${f}</small>` : ''}</span></div>` +
+    `<div class="bt"><button class="red" data-go="dm"${b ? '' : ' disabled'}>${esc(L.dm)}</button><button class="wa" data-go="wa"${b && S.data && S.data.wa ? '' : ' disabled'}>${esc(L.wa)}</button></div>`;
+}
+// 数を変えたとき：画面全体を作り直さず、その欄と下の帯だけ直す（入力中のキーボードを閉じない）
+function refreshKey(k) {
+  document.querySelectorAll(`.sw[data-sw="${k}"]`).forEach(sw => {
+    const open = !!sw.querySelector('input.q');
+    if (q(k) && !open) sw.innerHTML = stepIn(k);
+    const typing = document.activeElement && document.activeElement.matches('input.q') && sw.contains(document.activeElement);
+    if (!q(k) && open && !typing) sw.innerHTML = stepIn(k);
+  });
+  document.body.classList.toggle('empty', !totals().b);
+  document.querySelectorAll(`input.q[data-k="${k}"]`).forEach(el => { if (document.activeElement !== el) el.value = q(k); el.classList.toggle('n', !!q(k)); });
+  const id = k.slice(0, -1);
+  document.querySelectorAll(`.c[data-id="${id}"]`).forEach(el => el.classList.toggle('has', !!(q(id + 'y') || q(id + 'n'))));
+  renderBar();
+}
+
+// ===== 確認の画面 =====
+function openSheet(kind) {
+  const L = t(), { b, s } = totals(), f = fx(s);
+  if (!b) return;
+  S.sheet = kind;
+  const rows = lines().map(l => `<div class="ln"><span>${esc(l.i.n + vlabel(l, S.lang))} ×${l.n}</span><span class="yen">${yen(l.p * l.n)}</span></div>`).join('');
+  document.getElementById('sheetIn').innerHTML =
+    `<h3>${esc(L.chk)}</h3>${rows}<div class="sum"><span>${esc(L.total)} · ${b} ${esc(L.box)}</span><b class="yen">${yen(s)}</b></div>${f ? `<div class="fxl yen">≈ ${f}</div>` : ''}` +
+    `<ul><li>${esc(L.n1)}</li><li>${esc(L.n2)}</li><li>${esc(L.n3)}</li></ul>` +
+    `<button class="go ${kind === 'wa' ? 'wa' : 'red'}" data-ok="${kind}">${esc(kind === 'wa' ? L.goWa : L.goDm)}</button><button class="x" data-close>${esc(L.back)}</button>` +
+    `<textarea id="fallback" readonly style="display:none;width:100%;height:160px;margin-top:10px;background:#0d0c09;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px"></textarea>`;
+  document.getElementById('sheet').classList.add('on');
+}
+function closeSheet() { document.getElementById('sheet').classList.remove('on'); S.sheet = null; }
+async function copyText(s) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(s); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, s.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+function toast(s) { const el = document.getElementById('toast'); el.textContent = s; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 3200); }
+async function go(kind) {
+  const L = t(), text = orderText();
+  if (kind === 'wa') {
+    const num = S.data && S.data.wa;
+    if (!num) return;
+    location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+    return;
+  }
+  const ok = await copyText(text);
+  if (!ok) { const fb = document.getElementById('fallback'); fb.value = text; fb.style.display = 'block'; fb.focus(); fb.select(); toast(L.copyFail); return; }
+  toast(L.copied);
+  const ig = (S.data && S.data.ig) || '';
+  setTimeout(() => { closeSheet(); if (ig) location.href = 'https://ig.me/m/' + encodeURIComponent(ig); }, 900);
+}
+
+// ===== 操作 =====
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,[data-close]');
+  if (!el) return;
+  if (el.dataset.lang) { S.lang = el.dataset.lang; localStorage.setItem('ppo_lang', S.lang); render(); return; }
+  if (el.dataset.k && el.dataset.d) { const k = el.dataset.k; setQ(k, q(k) + Number(el.dataset.d)); refreshKey(k); return; }
+  if (el.dataset.go) { openSheet(el.dataset.go); return; }
+  if (el.dataset.ok) { go(el.dataset.ok); return; }
+  if (el.hasAttribute('data-close')) { closeSheet(); return; }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (!el.matches || !el.matches('input.q')) return;
+  el.value = el.value.replace(/\D/g, '').slice(0, 3);
+  setQ(el.dataset.k, el.value); refreshKey(el.dataset.k);
+});
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input.q')) setTimeout(() => e.target.select(), 0); });
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input.q')) { const k = e.target.dataset.k; e.target.value = q(k); setTimeout(() => refreshKey(k), 0); } });
+document.getElementById('cur').addEventListener('change', e => { S.cur = e.target.value; localStorage.setItem('ppo_cur', S.cur); render(); });
+try { S.cart = JSON.parse(sessionStorage.getItem('ppo_cart') || '{}') || {}; } catch (e) { S.cart = {}; }
+render();
+load();
+// テスト用に外から見えるようにする
+window.PPO_TEST = { S, T, pickLang, pickCur, tidy, norm, orderText, lines, totals, setQ, fx, render };
+</script>
+</body>
+</html>
