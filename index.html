@@ -145,6 +145,21 @@ s.was{color:var(--sub);font-weight:400;font-size:.82em;margin-right:6px;text-dec
 .ptag s.was{color:inherit;opacity:.7}
 .pr.ask,.ptag.ask{color:var(--sub);font-weight:700;font-size:13px}
 .sheet .clr{width:100%;height:40px;border:1px solid #5a2a20;background:none;color:#ff9b8f;border-radius:10px;font-size:14px;font-weight:700;margin:4px 0 10px}
+
+/* パソコン・タブレットの横長の画面（12/30 荒屋さん「PC見にくい・1画面の表示量を増やす」）：スマホ（700px未満）は今まで通り */
+@media (min-width:700px){
+  #root{max-width:1440px;margin:0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  section[data-sec="rec"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px 12px;padding:0 16px}
+  section[data-sec="rec"] h2{grid-column:1/-1;margin-left:0;margin-right:0;margin-bottom:0}
+  section[data-sec="rec"] .rc{margin:0}
+}
+@media (min-width:1100px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  section[data-sec="sgl"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 8px;padding:0 16px}
+  section[data-sec="sgl"] h2,section[data-sec="sgl"] .sgn{grid-column:1/-1;margin-left:0;margin-right:0}
+  section[data-sec="sgl"] .sg{margin:0 0 8px}
+}
 </style>
 </head>
 <body>
