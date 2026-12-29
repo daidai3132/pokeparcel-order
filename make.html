@@ -113,6 +113,8 @@ a.dm{display:inline-block;margin-top:8px;color:#7fb0ff;font-weight:700;font-size
 const $ = id => document.getElementById(id);
 const API = (window.PPO && (PPO.api || String(PPO.feed || '').replace(/\?.*$/, ''))) || '';
 const BASE = location.href.replace(/[^/]*([?#].*)?$/, '');
+// 販売員のサイト（PPO_SITE＝例 https://jpboxorder.github.io/）では「サイト/店の名前」の形で出す
+const SITE = window.PPO_SITE || '';
 const M = { pass: '', ig: '', ai: false, img: null, b1: null, b2: null, mode: 1, pal: [], pick: '', themes: [], sel: -1, logo: '', edit: null, mood: '' };
 const WHY = {
   pass: '合言葉がちがいます。', ig: 'インスタのIDを確かめてください（英数字と . _ だけ）。', name: 'お店の名前を入れてください。', wa: 'WhatsApp番号は国番号から8〜15けたで入れてください。',
@@ -258,8 +260,8 @@ $('go3').onclick = async () => {
   const r = await api(o);
   $('go3').disabled = false;
   if (!r.ok) { $('e3').textContent = why(r.why); return; }
-  $('link').textContent = BASE + '?s=' + r.id;
-  $('elink').textContent = BASE + 'make.html?edit=' + r.id + '.' + r.key;
+  $('link').textContent = SITE ? SITE + r.id : BASE + '?s=' + r.id;
+  $('elink').textContent = (SITE ? SITE + 'make/' : BASE + 'make.html') + '?edit=' + r.id + '.' + r.key;
   step(4);
 };
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {

@@ -289,7 +289,7 @@ const S = {
   lang: qs.get('lang') || localStorage.getItem('ppo_lang') || pickLang(navList),
   cur: qs.get('cur') || localStorage.getItem('ppo_cur') || pickCur(navList),
   data: null, cart: {}, sheet: null,
-  shopId: (qs.get('s') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32), shop: null, pv: qs.get('pv') === '1'
+  shopId: (qs.get('s') || (window.PPO_PATH_SHOP ? decodeURIComponent(location.pathname.split('/').filter(Boolean)[0] || '') : '')).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32), shop: null, pv: qs.get('pv') === '1'
 };
 if (!T[S.lang]) S.lang = 'en';
 const t = () => T[S.lang];
@@ -363,6 +363,8 @@ async function load() {
   } catch (e) {
     S.data = null; S.err = String(e && e.message || e);
   }
+  // 販売員のサイト（PPO_PATH_SHOP）で店の名前がないとき：だれの店でもないので値段を出さない
+  if (window.PPO_PATH_SHOP && !S.shopId && !S.pv) { S.data = null; S.err = 'shop'; }
   if (shopP) {
     const sh = await shopP;
     if (sh && sh.ok) applyShop(sh); else { S.data = null; S.err = sh && sh.stop ? 'stop' : 'shop'; S.stopped = !!(sh && sh.stop); }
