@@ -48,6 +48,7 @@ button,input,select{font-family:inherit}
 .srch button{position:absolute;right:16px;top:3px;width:32px;height:32px;border:0;background:none;color:var(--sub);font-size:16px;display:none}
 .srch.has button{display:block}
 section[data-sec]{scroll-margin-top:140px}
+.tag.fs{background:#d7261e;color:#fff}.tag.fs span{color:#fff}#nav button[data-nav="sale"]{background:#d7261e;color:#fff;border-color:#d7261e}
 .again{display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:12px;border:1.5px dashed var(--gold);border-radius:10px;background:none;color:var(--gold);font-weight:900;font-size:14.5px}
 /* シングル */
 .sg{display:flex;align-items:center;gap:10px;margin:0 16px 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -135,7 +136,12 @@ body.stale .yen,body.stale .ptag,body.stale .c .pr,body.stale .sg .pr,body.stale
 .stl{margin:10px 16px 0;padding:10px 12px;border:1.5px solid var(--red);border-radius:10px;color:var(--txt);font-weight:700;font-size:13.5px;line-height:1.55}
 .stl b{display:block;font-size:12px;font-weight:400;color:var(--sub)}
 .sale{margin:10px 16px 0;padding:10px 12px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;font-size:14px;text-align:center;letter-spacing:.02em}
-s.was{color:var(--sub);font-weight:400;font-size:.82em;margin-right:4px;text-decoration-thickness:1.5px}
+s.was{color:var(--sub);font-weight:400;font-size:.82em;margin-right:6px;text-decoration-thickness:2px;text-decoration-color:#ff3b30}
+.sp{color:#ff3b30;font-weight:900;font-size:1.3em;letter-spacing:.01em}
+.ptag.on{border-color:#ff3b30}
+.c.fsc{border:2px solid #ff3b30;position:relative}
+.c.fsc::before{content:'SALE';position:absolute;top:6px;left:6px;z-index:1;background:#ff3b30;color:#fff;font-weight:900;font-size:11px;padding:2px 7px;border-radius:4px;letter-spacing:.05em}
+.c.fsc .pr{font-size:15px}
 .ptag s.was{color:inherit;opacity:.7}
 .pr.ask,.ptag.ask{color:var(--sub);font-weight:700;font-size:13px}
 .sheet .clr{width:100%;height:40px;border:1px solid #5a2a20;background:none;color:#ff9b8f;border-radius:10px;font-size:14px;font-weight:700;margin:4px 0 10px}
@@ -161,7 +167,7 @@ const T = {
   ko: {
     sub: '일본판 미개봉 BOX · Japan → Worldwide', h1: '주문표 · ORDER', asof: '가격 기준',
     s1: '＋로 선택', s2: '내용 확인', s3: 'DM에 붙여넣기',
-    rec: '추천', recH: '지금 추천 BOX', poke: '포켓몬', op: '원피스', etc: '그 외',
+    fs: 'FLASH SALE', fsH: '기간 한정 가격', rec: '추천', recH: '지금 추천 BOX', poke: '포켓몬', op: '원피스', etc: '그 외',
     yes: '슈링크 있음', no: '슈링크 없음', box: '박스', items: '상품가',
     barNote: '+ 배송비 · PayPal 수수료(5%) 별도', dm: '복사해서 DM으로', wa: 'WhatsApp',
     chk: '주문 내용 확인', total: '합계',
@@ -176,7 +182,7 @@ const T = {
   en: {
     sub: 'Sealed Japanese BOX · Japan → Worldwide', h1: 'ORDER LIST', asof: 'Prices as of',
     s1: 'Tap ＋ to pick', s2: 'Check', s3: 'Paste in our chat',
-    rec: 'PICK', recH: 'Recommended', poke: 'Pokémon', op: 'ONE PIECE', etc: 'Others',
+    fs: 'FLASH SALE', fsH: 'Limited-time prices', rec: 'PICK', recH: 'Recommended', poke: 'Pokémon', op: 'ONE PIECE', etc: 'Others',
     yes: 'With shrink', no: 'No shrink', box: 'boxes', items: 'items',
     barNote: '+ shipping · PayPal fee (5%) extra', dm: 'Copy & open DM', wa: 'WhatsApp',
     chk: 'Check your order', total: 'Total',
@@ -191,7 +197,7 @@ const T = {
   ja: {
     sub: '日本の未開封BOX · Japan → Worldwide', h1: '注文表 · ORDER', asof: '価格の時刻',
     s1: '＋で選ぶ', s2: '内容を確認', s3: 'DMに貼る',
-    rec: 'おすすめ', recH: 'いまのおすすめBOX', poke: 'ポケモン', op: 'ワンピース', etc: 'その他',
+    fs: 'FLASH SALE', fsH: '期間限定の価格', rec: 'おすすめ', recH: 'いまのおすすめBOX', poke: 'ポケモン', op: 'ワンピース', etc: 'その他',
     yes: 'シュリンクあり', no: 'シュリンクなし', box: '箱', items: '商品代',
     barNote: '+ 送料・PayPal手数料(5%)は別', dm: 'コピーしてDMへ', wa: 'WhatsApp',
     chk: '注文内容の確認', total: '合計',
@@ -206,7 +212,7 @@ const T = {
   zh: {
     sub: '日版未拆封 BOX · Japan → Worldwide', h1: '訂購表 · ORDER', asof: '價格時間',
     s1: '按＋選擇', s2: '確認', s3: '貼到私訊',
-    rec: '推薦', recH: '本日推薦 BOX', poke: '寶可夢', op: '航海王', etc: '其他',
+    fs: 'FLASH SALE', fsH: '限時特價', rec: '推薦', recH: '本日推薦 BOX', poke: '寶可夢', op: '航海王', etc: '其他',
     yes: '有膜', no: '無膜', box: '盒', items: '商品價',
     barNote: '+ 運費 · PayPal 手續費 (5%) 另計', dm: '複製並開啟私訊', wa: 'WhatsApp',
     chk: '確認訂單內容', total: '合計',
@@ -439,14 +445,14 @@ function stepIn(k) {
 function optsRec(i) {
   const L = t(), two = hasV(i, 'n');
   const one = v => { const p = pr(i, v), w = was(i, v);
-    const price = isAsk(i, v) ? `<span class="ptag ask">${esc(L.ask)}</span>` : `<span class="ptag yen"><span>${w ? `<s class="was">${yen(w)}</s>` : ''}${yen(p)}</span></span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}`;
+    const price = isAsk(i, v) ? `<span class="ptag ask">${esc(L.ask)}</span>` : `<span class="ptag yen${w ? ' on' : ''}"><span>${w ? `<s class="was">${yen(w)}</s><b class="sp">${yen(p)}</b>` : yen(p)}</span></span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}`;
     return `<div class="opt"><div>${two ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}${price}</div>${stepper(key(i.id, v))}</div>`; };
   return one('y') + (two ? one('n') : '');
 }
 function optsGrid(i) {
   const L = t(), two = hasV(i, 'n');
   const one = v => { const p = pr(i, v), w = was(i, v);
-    const price = isAsk(i, v) ? `<span class="pr ask">${esc(L.ask)}</span>` : `<span class="pr yen">${w ? `<s class="was">${yen(w)}</s>` : ''}${yen(p)}</span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}`;
+    const price = isAsk(i, v) ? `<span class="pr ask">${esc(L.ask)}</span>` : `<span class="pr yen">${w ? `<s class="was">${yen(w)}</s><b class="sp">${yen(p)}</b>` : yen(p)}</span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}`;
     return `<div class="opt"><div>${two ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}${price}</div>${stepper(key(i.id, v))}</div>`; };
   return one('y') + (two ? one('n') : '');
 }
@@ -481,6 +487,13 @@ function render() {
     h += `<div class="msg">${esc(S.stopped ? L.stop : S.err ? L.fail : L.load)}</div>`;
   } else {
     const byId = {}; S.data.items.forEach(i => byId[i.id] = i);
+    // セール中だけ、いちばん上に「FLASH SALE」の枠（同じ商品は元の枠にも残す。数はどちらで変えても同じ）
+    const fsl = saleOn() ? S.data.items.filter(i => i.ry || i.rno) : [];
+    if (fsl.length) {
+      h += `<section data-sec="sale"><h2 class="fsh"><span class="tag fs"><span>${esc(L.fs)}</span></span> ${esc(L.fsH)}</h2><div class="grid">`;
+      fsl.forEach(i => { const has = q(key(i.id, 'y')) || q(key(i.id, 'n')); h += `<div class="c fsc${has ? ' has' : ''}" data-id="${esc(i.id)}" data-q="${esc(i.n.toLowerCase())}"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div>${optsGrid(i)}</div>`; });
+      h += `</div></section>`;
+    }
     const rec = S.data.rec.map(id => byId[id]).filter(Boolean);
     if (rec.length) {
       h += `<section data-sec="rec"><h2><span class="tag"><span>${esc(L.rec)}</span></span> ${esc(L.recH)}</h2>`;
@@ -491,7 +504,7 @@ function render() {
       const list = S.data.items.filter(i => i.ch === ch);
       if (!list.length) return;
       h += `<section data-sec="${ch}"><h2>${esc(name)}</h2><div class="grid">`;
-      list.forEach(i => { const has = q(key(i.id, 'y')) || q(key(i.id, 'n')); h += `<div class="c${has ? ' has' : ''}" data-id="${esc(i.id)}" data-q="${esc(i.n.toLowerCase())}"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div>${optsGrid(i)}</div>`; });
+      list.forEach(i => { const has = q(key(i.id, 'y')) || q(key(i.id, 'n')), on = saleOn() && (i.ry || i.rno); h += `<div class="c${has ? ' has' : ''}${on ? ' fsc' : ''}" data-id="${esc(i.id)}" data-q="${esc(i.n.toLowerCase())}"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div>${optsGrid(i)}</div>`; });
       h += `</div></section>`;
     });
     if (S.data.singles.length) {
@@ -509,7 +522,7 @@ function render() {
 function renderNav() {
   const L = t(), nav = document.getElementById('nav');
   if (!S.data) { nav.innerHTML = ''; return; }
-  const secs = [['rec', L.rec], ['ポケモン', L.poke], ['ワンピース', L.op], ['その他', L.etc], ['sgl', L.sgl]].filter(([k]) => document.querySelector(`section[data-sec="${k}"]`));
+  const secs = [['sale', '🔥 ' + L.fs], ['rec', L.rec], ['ポケモン', L.poke], ['ワンピース', L.op], ['その他', L.etc], ['sgl', L.sgl]].filter(([k]) => document.querySelector(`section[data-sec="${k}"]`));
   nav.innerHTML = secs.map(([k, n]) => `<button data-nav="${k}">${esc(n)}</button>`).join('');
   document.getElementById('q').placeholder = '🔍 ' + L.find;
 }
