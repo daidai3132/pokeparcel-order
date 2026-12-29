@@ -201,7 +201,7 @@ const T = {
     goDm: 'OK, 복사하고 DM 열기', goWa: 'OK, WhatsApp으로 보내기', back: '돌아가기', list: '선택 목록 보기', rm: '삭제',
     copied: '복사했어요! DM에 붙여넣고 보내주세요.', copyFail: '복사가 안 됐어요. 아래 내용을 길게 눌러 복사해 주세요.',
     sgl: '싱글 카드', per: '1장', find: '상품 검색', none: '찾는 상품이 없어요. DM으로 물어봐 주세요.', again: (d, b) => `이전에 고른 상품 다시 넣기 (${d} · ${b}박스)`, miss: n => `지금 없는 상품 ${n}개는 뺐어요.`, clear: '전부 지우기', undo: '되돌리기', cleared: '전부 지웠어요.', fresh: '↺ 새로 고르기',
-    single: '싱글 카드는 DM으로 카드 링크를 보내주세요.', load: '가격을 불러오는 중…', fail: '가격을 불러오지 못했어요. DM으로 물어봐 주세요.', stale: '가격이 최신인지 확인되지 않았어요. 가격은 DM으로 확인해 주세요.', staleSub: '상품과 수량을 골라 DM으로 보내 주시면, 최신 가격으로 안내해 드려요.', stop: '이 페이지는 지금 사용할 수 없어요.', pv: '미리보기입니다', ask: '가격 DM 문의', askSum: '+ DM 문의 상품은 별도', saleTill: t => `🔥 FLASH SALE · ${t}까지`, left: (h, m) => (h ? `${h}시간 ` : '') + `${m}분 남음`,
+    single: '랜덤 1장당 가격이에요. 장수를 골라 주세요.', card: '장', load: '가격을 불러오는 중…', fail: '가격을 불러오지 못했어요. DM으로 물어봐 주세요.', stale: '가격이 최신인지 확인되지 않았어요. 가격은 DM으로 확인해 주세요.', staleSub: '상품과 수량을 골라 DM으로 보내 주시면, 최신 가격으로 안내해 드려요.', stop: '이 페이지는 지금 사용할 수 없어요.', pv: '미리보기입니다', ask: '가격 DM 문의', askSum: '+ DM 문의 상품은 별도', saleTill: t => `🔥 FLASH SALE · ${t}까지`, left: (h, m) => (h ? `${h}시간 ` : '') + `${m}분 남음`,
     hi: '안녕하세요! 주문하고 싶어요 🙏', tline: (b, y) => `합계 ${b}박스 / ${y} (상품가만 · 배송비·PayPal 수수료 별도)`,
     fxline: v => `≈ ${v} (결제는 엔화 기준 · 참고용)`, pline: t => `가격 기준 ${t} · 견적 시 바뀔 수 있어요`
   },
@@ -216,7 +216,7 @@ const T = {
     goDm: 'OK, copy & open DM', goWa: 'OK, send on WhatsApp', back: 'Back', list: 'View my list', rm: 'Remove',
     copied: 'Copied! Paste it in our DM and send.', copyFail: 'Could not copy. Long-press the text below to copy it.',
     sgl: 'Single cards', per: 'each', find: 'Search', none: 'No match. Please ask us in DM.', again: (d, b) => `Add my previous picks again (${d} · ${b} boxes)`, miss: n => `${n} item(s) are not available now and were left out.`, clear: 'Clear all', undo: 'Undo', cleared: 'Cleared.', fresh: '↺ Start a new list',
-    single: 'For single cards, send us the card links in DM.', load: 'Loading prices…', fail: 'Could not load prices. Please ask us in DM.', stale: 'Prices may not be up to date. Please confirm the price by DM.', staleSub: 'Pick items and quantities and send them by DM. We will reply with the current price.', stop: 'This page is not available right now.', pv: 'This is a preview', ask: 'Ask in DM', askSum: '+ Ask-in-DM items not included', saleTill: t => `🔥 FLASH SALE · until ${t}`, left: (h, m) => 'Ends in ' + (h ? `${h}h ` : '') + `${m} min`,
+    single: 'Price per card (random). Choose how many cards.', card: 'cards', load: 'Loading prices…', fail: 'Could not load prices. Please ask us in DM.', stale: 'Prices may not be up to date. Please confirm the price by DM.', staleSub: 'Pick items and quantities and send them by DM. We will reply with the current price.', stop: 'This page is not available right now.', pv: 'This is a preview', ask: 'Ask in DM', askSum: '+ Ask-in-DM items not included', saleTill: t => `🔥 FLASH SALE · until ${t}`, left: (h, m) => 'Ends in ' + (h ? `${h}h ` : '') + `${m} min`,
     hi: 'Hi! I would like to order 🙏', tline: (b, y) => `Total ${b} boxes / ${y} (items only · shipping & PayPal fee extra)`,
     fxline: v => `≈ ${v} (charged in JPY · estimate)`, pline: t => `Prices as of ${t} JST · may change at quote`
   },
@@ -231,7 +231,7 @@ const T = {
     goDm: 'OK、コピーしてDMを開く', goWa: 'OK、WhatsAppで送る', back: '戻る', list: '選んだ商品を見る', rm: '削除',
     copied: 'コピーしました！DMに貼って送ってください。', copyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。',
     sgl: 'シングルカード', per: '1枚', find: '商品を探す', none: '見つかりません。DMでお問い合わせください。', again: (d, b) => `前に選んだ商品をもう一度入れる（${d}・${b}箱）`, miss: n => `今はない商品${n}つを外しました。`, clear: '全部消す', undo: '元に戻す', cleared: '全部消しました。', fresh: '↺ 新しく選び直す',
-    single: 'シングルカードは、DMでカードのリンクを送ってください。', load: '価格を読み込み中…', fail: '価格を読み込めませんでした。DMでお問い合わせください。', stale: '値段が最新か確かめられていません。値段はDMで確認してください。', staleSub: '商品と数を選んでDMで送ってください。今の値段でお返事します。', stop: 'このページは今使えません。', pv: 'これは見本です', ask: '価格はDMで', askSum: '＋DMで聞く商品は別', saleTill: t => `🔥 セール中・${t}まで`, left: (h, m) => 'あと' + (h ? `${h}時間` : '') + `${m}分`,
+    single: 'ランダムの1枚あたりの値段です。枚数を選んでください。', card: '枚', load: '価格を読み込み中…', fail: '価格を読み込めませんでした。DMでお問い合わせください。', stale: '値段が最新か確かめられていません。値段はDMで確認してください。', staleSub: '商品と数を選んでDMで送ってください。今の値段でお返事します。', stop: 'このページは今使えません。', pv: 'これは見本です', ask: '価格はDMで', askSum: '＋DMで聞く商品は別', saleTill: t => `🔥 セール中・${t}まで`, left: (h, m) => 'あと' + (h ? `${h}時間` : '') + `${m}分`,
     hi: 'こんにちは！注文したいです🙏', tline: (b, y) => `合計 ${b}箱 / ${y}（商品代のみ・送料とPayPal手数料は別）`,
     fxline: v => `≈ ${v}（お支払いは円で計算・目安）`, pline: t => `価格の時刻 ${t}・お見積もりで変わることがあります`
   },
@@ -246,7 +246,7 @@ const T = {
     goDm: 'OK，複製並開啟私訊', goWa: 'OK，用 WhatsApp 傳送', back: '返回', list: '查看已選商品', rm: '刪除',
     copied: '已複製！請貼到私訊後傳送。', copyFail: '無法複製，請長按下方文字複製。',
     sgl: '單卡', per: '每張', find: '搜尋商品', none: '找不到商品，請私訊詢問。', again: (d, b) => `再次加入上次選的商品（${d}・${b} 盒）`, miss: n => `有 ${n} 項商品目前沒有，已移除。`, clear: '全部清除', undo: '復原', cleared: '已全部清除。', fresh: '↺ 重新選擇',
-    single: '單卡請在私訊傳卡片連結給我們。', load: '價格讀取中…', fail: '無法讀取價格，請私訊詢問。', stale: '價格可能不是最新的，請透過私訊確認價格。', staleSub: '請選好商品與數量後私訊給我們，我們會以最新價格回覆。', stop: '此頁面目前無法使用。', pv: '這是預覽', ask: '價格請私訊', askSum: '+ 私訊詢價商品另計', saleTill: t => `🔥 限時特價 · 至 ${t}`, left: (h, m) => '剩 ' + (h ? `${h} 小時 ` : '') + `${m} 分鐘`,
+    single: '隨機單張價格，請選擇張數。', card: '張', load: '價格讀取中…', fail: '無法讀取價格，請私訊詢問。', stale: '價格可能不是最新的，請透過私訊確認價格。', staleSub: '請選好商品與數量後私訊給我們，我們會以最新價格回覆。', stop: '此頁面目前無法使用。', pv: '這是預覽', ask: '價格請私訊', askSum: '+ 私訊詢價商品另計', saleTill: t => `🔥 限時特價 · 至 ${t}`, left: (h, m) => '剩 ' + (h ? `${h} 小時 ` : '') + `${m} 分鐘`,
     hi: '您好！我想訂購 🙏', tline: (b, y) => `合計 ${b} 盒 / ${y}（僅商品價 · 運費與 PayPal 手續費另計）`,
     fxline: v => `≈ ${v}（以日圓計價 · 僅供參考）`, pline: t => `價格時間 ${t} · 報價時可能變動`
   }
@@ -415,9 +415,13 @@ function lines() {
       out.push({ i, v, n, p, ask, two: hasV(i, 'n') });
     });
   });
+  // 12/30 シングル（ランダムの1枚あたりの値段＝バルク）も枚数を選べる
+  (S.data.singles || []).forEach(i => { const n = q(key(i.id, 'y')); if (n && i.y) out.push({ i, v: 'y', n, p: i.y, ask: false, two: false, sgl: true }); });
   return out;
 }
-function totals() { let b = 0, s = 0, a = false; lines().forEach(l => { b += l.n; s += l.n * l.p; if (l.ask) a = true; }); return { b, s, a }; }
+function totals() { let b = 0, c = 0, s = 0, a = false; lines().forEach(l => { if (l.sgl) c += l.n; else b += l.n; s += l.n * l.p; if (l.ask) a = true; }); return { b, c, n: b + c, s, a }; }
+// 「3箱 + 10枚」
+const cntText = (L, b, c) => (b || !c ? `${b} ${L.box}` : '') + (c ? `${b ? ' + ' : ''}${c} ${L.card}` : '');
 const vlabel = (l, lang) => l.two ? ' / ' + (l.v === 'n' ? T[lang].no : T[lang].yes) : '';
 
 // 選んだ数はこの端末の中だけに残す（DMから戻っても・閉じても）。コピーした翌日からは空にする
@@ -437,12 +441,12 @@ function loadCart() {
 function lastPick() { try { const o = JSON.parse(localStorage.getItem(sk('ppo_last')) || 'null'); return o && o.c && Object.keys(o.c).length ? o : null; } catch (e) { return null; } }
 function rememberPick() {
   S.copiedDay = today(); saveCart();
-  try { localStorage.setItem(sk('ppo_last'), JSON.stringify({ c: Object.assign({}, S.cart), d: mmdd(), b: totals().b })); } catch (e) {}
+  try { localStorage.setItem(sk('ppo_last'), JSON.stringify({ c: Object.assign({}, S.cart), d: mmdd(), b: totals().n })); } catch (e) {}
 }
 // 前に選んだ商品をもう一度：今の値段で入れる。今ない商品は外して知らせる
 function addLast() {
   const o = lastPick(); if (!o || !S.data) return;
-  const byId = {}; S.data.items.forEach(i => byId[i.id] = i);
+  const byId = {}; S.data.items.concat(S.data.singles || []).forEach(i => byId[i.id] = i);
   let miss = 0;
   Object.keys(o.c).forEach(k => { const i = byId[k.slice(0, -1)], v = k.slice(-1); if (i && hasV(i, v)) setQ(k, o.c[k]); else miss++; });
   render();
@@ -460,7 +464,7 @@ const cartIsCopied = () => { const o = lastPick(); return !!(S.copiedDay && o &&
 // 有吉さんの決め（12/28）：商品と数だけ・いつも英語（あいさつ・値段・時刻・目印なし）
 function orderText() {
   // 12/28 数を先頭（スマホで折り返しても数が左にそろう）・シュリンクありは書かず、なしだけ No shrink・商品ごとに1行空ける
-  return lines().map(l => `${l.n} × ${l.i.n}${l.two && l.v === 'n' ? ' / No shrink' : ''}`).join('\n\n');
+  return lines().map(l => `${l.n} × ${l.i.n}${l.sgl ? ' (single card)' : ''}${l.two && l.v === 'n' ? ' / No shrink' : ''}`).join('\n\n');
 }
 
 // ===== 画面 =====
@@ -502,14 +506,14 @@ function renderTools() {
 function render() {
   const L = t();
   document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : S.lang;
-  document.body.classList.toggle('empty', !totals().b);
+  document.body.classList.toggle('empty', !totals().n);
   renderTools();
   const brand = S.shop ? (S.shop.logo ? `<img src="${esc(S.shop.logo)}" alt="">` : '') + `<div><b>${esc(S.shop.name)}</b>` : `<img src="logo.png" alt=""><div><b>PokeParcel JP</b>`;
   document.body.classList.toggle('stale', !!(S.data && S.data.stale));
   let h = `<div class="top">${brand}<span>${esc(L.sub)}</span></div><h1>${esc(L.h1)}<small>${S.data && S.data.at ? esc(L.asof + ' ' + S.data.at + (S.lang === 'en' ? ' JST' : '')) : ''}</small></h1></div>`;
   h += `<div class="steps"><div><i>1</i>${esc(L.s1)}</div><div><i>2</i>${esc(L.s2)}</div><div><i>3</i>${esc(L.s3)}</div></div>`;
   const lp = lastPick();
-  if (S.data && lp && !totals().b) h += `<button class="again" data-again>${esc(L.again(lp.d, lp.b))}</button>`;
+  if (S.data && lp && !totals().n) h += `<button class="again" data-again>${esc(L.again(lp.d, lp.b))}</button>`;
   if (S.data && S.data.stale) h += `<div class="stl">⚠ ${esc(L.stale)}<b>${esc(L.staleSub)}</b></div>`;
   else if (saleOn()) h += `<div class="sale">${esc(L.saleTill(saleTime(S.data.sale.e)))}<b class="left">${esc(saleLeft())}</b></div>`;
   armSale();
@@ -539,7 +543,7 @@ function render() {
     });
     if (S.data.singles.length) {
       h += `<section data-sec="sgl"><h2>${esc(L.sgl)}</h2><div class="sgn">${esc(L.single)}</div>`;
-      S.data.singles.forEach(i => { h += `<div class="sg" data-q="${esc(i.n.toLowerCase())}"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div><div class="pr yen">${yen(i.y)} <small>/ ${esc(L.per)}${fx(i.y) ? ' · ≈ ' + fx(i.y) : ''}</small></div></div>`; });
+      S.data.singles.forEach(i => { h += `<div class="sg" data-q="${esc(i.n.toLowerCase())}"><img src="${img(i.id)}" alt="" loading="lazy" onerror="imgErr(this)"><div class="nm">${esc(i.n)}</div><div class="pr yen">${yen(i.y)} <small>/ ${esc(L.per)}${fx(i.y) ? ' · ≈ ' + fx(i.y) : ''}</small></div>${stepper(key(i.id, 'y'))}</div>`; });
       h += `</section>`;
     }
     h += `<div class="msg" id="none" style="display:none">${esc(L.none)}</div>`;
@@ -569,9 +573,9 @@ function applyFind() {
   const none = document.getElementById('none'); if (none) none.style.display = v && !hit ? '' : 'none';
 }
 function renderBar() {
-  const L = t(), { b, s } = totals(), f = fx(s);
+  const L = t(), { b, c, s } = totals(), f = fx(s);
   document.getElementById('bar').innerHTML =
-    `<div class="t" data-list role="button"><span>${b} ${esc(L.box)} · ${esc(L.items)}<small>${esc(L.barNote)}</small><span class="lk">▲ ${esc(L.list)}</span>${cartIsCopied() ? `<br><button class="fr" data-fresh>${esc(L.fresh)}</button>` : ''}</span><span class="r"><b class="yen">${yen(s)}</b>${f ? `<small class="yen">≈ ${f}</small>` : ''}</span></div>` +
+    `<div class="t" data-list role="button"><span>${esc(cntText(L, b, c))} · ${esc(L.items)}<small>${esc(L.barNote)}</small><span class="lk">▲ ${esc(L.list)}</span>${cartIsCopied() ? `<br><button class="fr" data-fresh>${esc(L.fresh)}</button>` : ''}</span><span class="r"><b class="yen">${yen(s)}</b>${f ? `<small class="yen">≈ ${f}</small>` : ''}</span></div>` +
     `<div class="bt"><button class="red" data-go="dm"${b ? '' : ' disabled'}>${esc(L.dm)}</button><button class="wa" data-go="wa"${b && S.data && S.data.wa ? '' : ' disabled'}>${esc(L.wa)}</button></div>`;
 }
 // 数を変えたとき：画面全体を作り直さず、その欄と下の帯だけ直す（入力中のキーボードを閉じない）
@@ -582,7 +586,7 @@ function refreshKey(k) {
     const typing = document.activeElement && document.activeElement.matches('input.q') && sw.contains(document.activeElement);
     if (!q(k) && open && !typing) sw.innerHTML = stepIn(k);
   });
-  document.body.classList.toggle('empty', !totals().b);
+  document.body.classList.toggle('empty', !totals().n);
   document.querySelectorAll(`input.q[data-k="${k}"]`).forEach(el => { if (document.activeElement !== el) el.value = q(k); el.classList.toggle('n', !!q(k)); });
   const id = k.slice(0, -1);
   document.querySelectorAll(`.c[data-id="${id}"]`).forEach(el => el.classList.toggle('has', !!(q(id + 'y') || q(id + 'n'))));
@@ -593,14 +597,14 @@ function refreshKey(k) {
 // ===== 確認の画面 =====
 // 選んだ商品の一覧＝送る前の確認（1枚）。ここで数を変えたり消したりできる
 function openSheet(kind) {
-  if (!totals().b) return;
+  if (!totals().n) return;
   S.sheet = kind;
   renderSheet();
   document.getElementById('sheet').classList.add('on');
 }
 function renderSheet() {
-  const L = t(), { b, s } = totals(), f = fx(s), kind = S.sheet;
-  if (!b) { closeSheet(); return; }
+  const L = t(), { b, c, s } = totals(), f = fx(s), kind = S.sheet;
+  if (!b && !c) { closeSheet(); return; }
   const rows = lines().map(l => { const k = key(l.i.id, l.v);
     return `<div class="ln" data-ln="${k}"><div class="nm2">${esc(l.i.n + vlabel(l, S.lang))}<small class="yen" data-lp="${k}">${l.ask ? esc(L.ask) : yen(l.p * l.n)}</small></div>${stepper(k)}<button class="rm" data-rm="${k}" aria-label="${esc(L.rm)}">✕</button></div>`; }).join('');
   const wa = S.data && S.data.wa;
@@ -608,7 +612,7 @@ function renderSheet() {
     : kind === 'dm' ? `<button class="go red" data-ok="dm">${esc(L.goDm)}</button>`
     : `<div class="two"><button class="go red" data-ok="dm">${esc(L.dm)}</button>${wa ? `<button class="go wa" data-ok="wa">${esc(L.wa)}</button>` : ''}</div>`;
   document.getElementById('sheetIn').innerHTML =
-    `<h3>${esc(L.chk)}</h3><div id="shRows">${rows}</div><div class="sum"><span id="shB">${esc(L.total)} · ${b} ${esc(L.box)}</span><b class="yen" id="shS">${yen(s)}</b></div><div class="fxl yen" id="shF">${f ? '≈ ' + f : ''}</div>${totals().a ? `<div class="fxl" id="shA">${esc(L.askSum)}</div>` : ''}` +
+    `<h3>${esc(L.chk)}</h3><div id="shRows">${rows}</div><div class="sum"><span id="shB">${esc(L.total)} · ${esc(cntText(L, b, c))}</span><b class="yen" id="shS">${yen(s)}</b></div><div class="fxl yen" id="shF">${f ? '≈ ' + f : ''}</div>${totals().a ? `<div class="fxl" id="shA">${esc(L.askSum)}</div>` : ''}` +
     `<button class="clr" data-clear>🗑 ${esc(L.clear)}</button>` +
     `<ul><li>${esc(L.n1)}</li><li>${esc(L.n2)}</li><li>${esc(L.n3)}</li></ul>` + btn +
     `<button class="x" data-close>${esc(L.back)}</button>` +
@@ -620,10 +624,10 @@ function refreshSheet(k) {
   const typing = document.activeElement && document.activeElement.matches('#sheetIn input.q');
   const row = document.querySelector(`#sheetIn [data-ln="${k}"]`);
   if (!typing && (!q(k) || !row)) { renderSheet(); return; }
-  const L = t(), { b, s } = totals(), f = fx(s);
+  const L = t(), { b, c, s } = totals(), f = fx(s);
   const l = lines().find(x => key(x.i.id, x.v) === k);
   const lp = document.querySelector(`#sheetIn [data-lp="${k}"]`); if (lp) lp.textContent = l ? (l.ask ? L.ask : yen(l.p * l.n)) : yen(0);
-  const e1 = document.getElementById('shB'); if (e1) e1.textContent = `${L.total} · ${b} ${L.box}`;
+  const e1 = document.getElementById('shB'); if (e1) e1.textContent = `${L.total} · ${cntText(L, b, c)}`;
   const e2 = document.getElementById('shS'); if (e2) e2.textContent = yen(s);
   const e3 = document.getElementById('shF'); if (e3) e3.textContent = f ? '≈ ' + f : '';
 }
