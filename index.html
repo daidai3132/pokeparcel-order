@@ -134,6 +134,10 @@ body.empty{padding-bottom:30px}
 body.stale .yen,body.stale .ptag,body.stale .c .pr,body.stale .sg .pr,body.stale .fx,body.stale .sheet .sum,body.stale .sheet .fxl,body.stale .ln .nm2 small{visibility:hidden}
 .stl{margin:10px 16px 0;padding:10px 12px;border:1.5px solid var(--red);border-radius:10px;color:var(--txt);font-weight:700;font-size:13.5px;line-height:1.55}
 .stl b{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.sale{margin:10px 16px 0;padding:10px 12px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;font-size:14px;text-align:center;letter-spacing:.02em}
+s.was{color:var(--sub);font-weight:400;font-size:.82em;margin-right:4px;text-decoration-thickness:1.5px}
+.ptag s.was{color:inherit;opacity:.7}
+.pr.ask,.ptag.ask{color:var(--sub);font-weight:700;font-size:13px}
 .sheet .clr{width:100%;height:40px;border:1px solid #5a2a20;background:none;color:#ff9b8f;border-radius:10px;font-size:14px;font-weight:700;margin:4px 0 10px}
 </style>
 </head>
@@ -165,7 +169,7 @@ const T = {
     goDm: 'OK, 복사하고 DM 열기', goWa: 'OK, WhatsApp으로 보내기', back: '돌아가기', list: '선택 목록 보기', rm: '삭제',
     copied: '복사했어요! DM에 붙여넣고 보내주세요.', copyFail: '복사가 안 됐어요. 아래 내용을 길게 눌러 복사해 주세요.',
     sgl: '싱글 카드', per: '1장', find: '상품 검색', none: '찾는 상품이 없어요. DM으로 물어봐 주세요.', again: (d, b) => `이전에 고른 상품 다시 넣기 (${d} · ${b}박스)`, miss: n => `지금 없는 상품 ${n}개는 뺐어요.`, clear: '전부 지우기', undo: '되돌리기', cleared: '전부 지웠어요.', fresh: '↺ 새로 고르기',
-    single: '싱글 카드는 DM으로 카드 링크를 보내주세요.', load: '가격을 불러오는 중…', fail: '가격을 불러오지 못했어요. DM으로 물어봐 주세요.', stale: '가격이 최신인지 확인되지 않았어요. 가격은 DM으로 확인해 주세요.', staleSub: '상품과 수량을 골라 DM으로 보내 주시면, 최신 가격으로 안내해 드려요.', stop: '이 페이지는 지금 사용할 수 없어요.', pv: '미리보기입니다',
+    single: '싱글 카드는 DM으로 카드 링크를 보내주세요.', load: '가격을 불러오는 중…', fail: '가격을 불러오지 못했어요. DM으로 물어봐 주세요.', stale: '가격이 최신인지 확인되지 않았어요. 가격은 DM으로 확인해 주세요.', staleSub: '상품과 수량을 골라 DM으로 보내 주시면, 최신 가격으로 안내해 드려요.', stop: '이 페이지는 지금 사용할 수 없어요.', pv: '미리보기입니다', ask: '가격 DM 문의', askSum: '+ DM 문의 상품은 별도', saleTill: t => `🔥 FLASH SALE · ${t}까지`,
     hi: '안녕하세요! 주문하고 싶어요 🙏', tline: (b, y) => `합계 ${b}박스 / ${y} (상품가만 · 배송비·PayPal 수수료 별도)`,
     fxline: v => `≈ ${v} (결제는 엔화 기준 · 참고용)`, pline: t => `가격 기준 ${t} · 견적 시 바뀔 수 있어요`
   },
@@ -180,7 +184,7 @@ const T = {
     goDm: 'OK, copy & open DM', goWa: 'OK, send on WhatsApp', back: 'Back', list: 'View my list', rm: 'Remove',
     copied: 'Copied! Paste it in our DM and send.', copyFail: 'Could not copy. Long-press the text below to copy it.',
     sgl: 'Single cards', per: 'each', find: 'Search', none: 'No match. Please ask us in DM.', again: (d, b) => `Add my previous picks again (${d} · ${b} boxes)`, miss: n => `${n} item(s) are not available now and were left out.`, clear: 'Clear all', undo: 'Undo', cleared: 'Cleared.', fresh: '↺ Start a new list',
-    single: 'For single cards, send us the card links in DM.', load: 'Loading prices…', fail: 'Could not load prices. Please ask us in DM.', stale: 'Prices may not be up to date. Please confirm the price by DM.', staleSub: 'Pick items and quantities and send them by DM. We will reply with the current price.', stop: 'This page is not available right now.', pv: 'This is a preview',
+    single: 'For single cards, send us the card links in DM.', load: 'Loading prices…', fail: 'Could not load prices. Please ask us in DM.', stale: 'Prices may not be up to date. Please confirm the price by DM.', staleSub: 'Pick items and quantities and send them by DM. We will reply with the current price.', stop: 'This page is not available right now.', pv: 'This is a preview', ask: 'Ask in DM', askSum: '+ Ask-in-DM items not included', saleTill: t => `🔥 FLASH SALE · until ${t}`,
     hi: 'Hi! I would like to order 🙏', tline: (b, y) => `Total ${b} boxes / ${y} (items only · shipping & PayPal fee extra)`,
     fxline: v => `≈ ${v} (charged in JPY · estimate)`, pline: t => `Prices as of ${t} JST · may change at quote`
   },
@@ -195,7 +199,7 @@ const T = {
     goDm: 'OK、コピーしてDMを開く', goWa: 'OK、WhatsAppで送る', back: '戻る', list: '選んだ商品を見る', rm: '削除',
     copied: 'コピーしました！DMに貼って送ってください。', copyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。',
     sgl: 'シングルカード', per: '1枚', find: '商品を探す', none: '見つかりません。DMでお問い合わせください。', again: (d, b) => `前に選んだ商品をもう一度入れる（${d}・${b}箱）`, miss: n => `今はない商品${n}つを外しました。`, clear: '全部消す', undo: '元に戻す', cleared: '全部消しました。', fresh: '↺ 新しく選び直す',
-    single: 'シングルカードは、DMでカードのリンクを送ってください。', load: '価格を読み込み中…', fail: '価格を読み込めませんでした。DMでお問い合わせください。', stale: '値段が最新か確かめられていません。値段はDMで確認してください。', staleSub: '商品と数を選んでDMで送ってください。今の値段でお返事します。', stop: 'このページは今使えません。', pv: 'これは見本です',
+    single: 'シングルカードは、DMでカードのリンクを送ってください。', load: '価格を読み込み中…', fail: '価格を読み込めませんでした。DMでお問い合わせください。', stale: '値段が最新か確かめられていません。値段はDMで確認してください。', staleSub: '商品と数を選んでDMで送ってください。今の値段でお返事します。', stop: 'このページは今使えません。', pv: 'これは見本です', ask: '価格はDMで', askSum: '＋DMで聞く商品は別', saleTill: t => `🔥 セール中・${t}まで`,
     hi: 'こんにちは！注文したいです🙏', tline: (b, y) => `合計 ${b}箱 / ${y}（商品代のみ・送料とPayPal手数料は別）`,
     fxline: v => `≈ ${v}（お支払いは円で計算・目安）`, pline: t => `価格の時刻 ${t}・お見積もりで変わることがあります`
   },
@@ -210,7 +214,7 @@ const T = {
     goDm: 'OK，複製並開啟私訊', goWa: 'OK，用 WhatsApp 傳送', back: '返回', list: '查看已選商品', rm: '刪除',
     copied: '已複製！請貼到私訊後傳送。', copyFail: '無法複製，請長按下方文字複製。',
     sgl: '單卡', per: '每張', find: '搜尋商品', none: '找不到商品，請私訊詢問。', again: (d, b) => `再次加入上次選的商品（${d}・${b} 盒）`, miss: n => `有 ${n} 項商品目前沒有，已移除。`, clear: '全部清除', undo: '復原', cleared: '已全部清除。', fresh: '↺ 重新選擇',
-    single: '單卡請在私訊傳卡片連結給我們。', load: '價格讀取中…', fail: '無法讀取價格，請私訊詢問。', stale: '價格可能不是最新的，請透過私訊確認價格。', staleSub: '請選好商品與數量後私訊給我們，我們會以最新價格回覆。', stop: '此頁面目前無法使用。', pv: '這是預覽',
+    single: '單卡請在私訊傳卡片連結給我們。', load: '價格讀取中…', fail: '無法讀取價格，請私訊詢問。', stale: '價格可能不是最新的，請透過私訊確認價格。', staleSub: '請選好商品與數量後私訊給我們，我們會以最新價格回覆。', stop: '此頁面目前無法使用。', pv: '這是預覽', ask: '價格請私訊', askSum: '+ 私訊詢價商品另計', saleTill: t => `🔥 限時特價 · 至 ${t}`,
     hi: '您好！我想訂購 🙏', tline: (b, y) => `合計 ${b} 盒 / ${y}（僅商品價 · 運費與 PayPal 手續費另計）`,
     fxline: v => `≈ ${v}（以日圓計價 · 僅供參考）`, pline: t => `價格時間 ${t} · 報價時可能變動`
   }
@@ -271,17 +275,44 @@ function fx(jpy) {
   return SYM[S.cur] + (DEC0[S.cur] ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 }
 
+// セール中か（終わる時刻を過ぎたら、読み直しを待たずに通常の値段へ）
+const saleOn = () => !!(S.data && S.data.sale && Date.now() < S.data.sale.e);
+const isAsk = (i, v) => (i.ask || '').indexOf(v === 'n' ? 'n' : 'y') >= 0;
+const hasV = (i, v) => isAsk(i, v) || (v === 'n' ? i.no : i.y) > 0;
+// 今の値段：セールが終わっていたら通常の値段
+function pr(i, v) {
+  const p = v === 'n' ? i.no : i.y, r = v === 'n' ? i.rno : i.ry;
+  return r && !saleOn() ? r : p;
+}
+const was = (i, v) => { const r = v === 'n' ? i.rno : i.ry; return saleOn() && r > pr(i, v) ? r : 0; };
+function saleTime(e) {
+  const loc = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-TW' }[S.lang] || 'en-US';
+  try { return new Date(e).toLocaleString(loc, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (x) { return new Date(e).toLocaleString(); }
+}
+let saleTimer = 0;
+function armSale() {
+  clearTimeout(saleTimer);
+  if (!saleOn()) return;
+  const ms = S.data.sale.e - Date.now() + 300;
+  if (ms < 2147483000) saleTimer = setTimeout(() => { render(); if (S.sheet) renderSheet(); }, ms);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data && S.data.sale && !saleOn() && document.querySelector('.sale')) { render(); if (S.sheet) renderSheet(); } });
+
 // ===== データ =====
 function norm(d) {
-  const items = (d.items || []).filter(x => x && x.id && Number(x.y) > 0 && ['ポケモン', 'ワンピース', 'その他'].includes(x.ch))
-    .map(x => ({ id: String(x.id), n: tidy(x.n), ch: x.ch, y: Number(x.y), no: Number(x.no) > 0 ? Number(x.no) : 0 }));
+  // 12/29 価格API版：ask（y／n＝その種類は値段をDMで）・ry／rno（セール中の通常の値段）・sale.e（セールの終わる時刻）
+  const askOf = x => String(x.ask || '').replace(/[^yn]/g, '');
+  const items = (d.items || []).filter(x => x && x.id && (Number(x.y) > 0 || askOf(x).indexOf('y') >= 0) && ['ポケモン', 'ワンピース', 'その他'].includes(x.ch))
+    .map(x => ({ id: String(x.id), n: tidy(x.n), ch: x.ch, y: Number(x.y) > 0 ? Number(x.y) : 0, no: Number(x.no) > 0 ? Number(x.no) : 0,
+      ry: Number(x.ry) > 0 ? Number(x.ry) : 0, rno: Number(x.rno) > 0 ? Number(x.rno) : 0, ask: askOf(x) }));
   const ids = new Set(items.map(x => x.id));
   const rates = Object.assign({}, d.rates || {});
   Object.keys(rates).forEach(k => { if (!(Number(rates[k]) > 0)) delete rates[k]; });
   const singles = (d.items || []).filter(x => x && x.id && Number(x.y) > 0 && x.ch === 'シングル').map(x => ({ id: String(x.id), n: tidy(x.n), y: Number(x.y) }));
   const okAt = Number(d.ok) || 0;
   const stale = d.stale === true || (okAt > 0 && Date.now() - okAt > 3 * 3600e3);
-  return { at: d.at || '', stale, items, singles, rates, rec: (d.rec || []).map(String).filter(id => ids.has(id)).slice(0, 3), wa: String(d.wa || '').replace(/[^\d]/g, ''), ig: String(d.ig || (window.PPO && PPO.ig) || '') };
+  const sale = d.sale && Number(d.sale.e) > 0 ? { e: Number(d.sale.e) } : null;
+  return { at: d.at || '', stale, sale, items, singles, rates, rec: (d.rec || []).map(String).filter(id => ids.has(id)).slice(0, 3), wa: String(d.wa || '').replace(/[^\d]/g, ''), ig: String(d.ig || (window.PPO && PPO.ig) || '') };
 }
 async function load() {
   const url = window.PPO && PPO.feed;
@@ -342,14 +373,15 @@ function lines() {
     ['y', 'n'].forEach(v => {
       const n = q(key(i.id, v));
       if (!n) return;
-      const p = v === 'n' ? i.no : i.y;
-      if (!p) return;
-      out.push({ i, v, n, p, two: !!i.no });
+      if (!hasV(i, v)) return;
+      const ask = isAsk(i, v), p = ask ? 0 : pr(i, v);
+      if (!p && !ask) return;
+      out.push({ i, v, n, p, ask, two: hasV(i, 'n') });
     });
   });
   return out;
 }
-function totals() { let b = 0, s = 0; lines().forEach(l => { b += l.n; s += l.n * l.p; }); return { b, s }; }
+function totals() { let b = 0, s = 0, a = false; lines().forEach(l => { b += l.n; s += l.n * l.p; if (l.ask) a = true; }); return { b, s, a }; }
 const vlabel = (l, lang) => l.two ? ' / ' + (l.v === 'n' ? T[lang].no : T[lang].yes) : '';
 
 // 選んだ数はこの端末の中だけに残す（DMから戻っても・閉じても）。コピーした翌日からは空にする
@@ -376,7 +408,7 @@ function addLast() {
   const o = lastPick(); if (!o || !S.data) return;
   const byId = {}; S.data.items.forEach(i => byId[i.id] = i);
   let miss = 0;
-  Object.keys(o.c).forEach(k => { const i = byId[k.slice(0, -1)], v = k.slice(-1); if (i && (v === 'n' ? i.no : i.y)) setQ(k, o.c[k]); else miss++; });
+  Object.keys(o.c).forEach(k => { const i = byId[k.slice(0, -1)], v = k.slice(-1); if (i && hasV(i, v)) setQ(k, o.c[k]); else miss++; });
   render();
   if (miss) toast(t().miss(miss));
 }
@@ -405,14 +437,18 @@ function stepIn(k) {
     `<button class="b p" data-k="${k}" data-d="1" aria-label="+">＋</button></div>`;
 }
 function optsRec(i) {
-  const L = t();
-  const one = (v, p) => `<div class="opt"><div>${i.no ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}<span class="ptag yen"><span>${yen(p)}</span></span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}</div>${stepper(key(i.id, v))}</div>`;
-  return one('y', i.y) + (i.no ? one('n', i.no) : '');
+  const L = t(), two = hasV(i, 'n');
+  const one = v => { const p = pr(i, v), w = was(i, v);
+    const price = isAsk(i, v) ? `<span class="ptag ask">${esc(L.ask)}</span>` : `<span class="ptag yen"><span>${w ? `<s class="was">${yen(w)}</s>` : ''}${yen(p)}</span></span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}`;
+    return `<div class="opt"><div>${two ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}${price}</div>${stepper(key(i.id, v))}</div>`; };
+  return one('y') + (two ? one('n') : '');
 }
 function optsGrid(i) {
-  const L = t();
-  const one = (v, p) => `<div class="opt"><div>${i.no ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}<span class="pr yen">${yen(p)}</span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}</div>${stepper(key(i.id, v))}</div>`;
-  return one('y', i.y) + (i.no ? one('n', i.no) : '');
+  const L = t(), two = hasV(i, 'n');
+  const one = v => { const p = pr(i, v), w = was(i, v);
+    const price = isAsk(i, v) ? `<span class="pr ask">${esc(L.ask)}</span>` : `<span class="pr yen">${w ? `<s class="was">${yen(w)}</s>` : ''}${yen(p)}</span>${fx(p) ? `<span class="fx yen">≈ ${fx(p)}</span>` : ''}`;
+    return `<div class="opt"><div>${two ? `<span class="lab">${v === 'n' ? L.no : L.yes}</span>` : ''}${price}</div>${stepper(key(i.id, v))}</div>`; };
+  return one('y') + (two ? one('n') : '');
 }
 function imgErr(el) {
   if (!el.dataset.retry) { el.dataset.retry = '1'; setTimeout(() => { el.src = el.src.split('&r=')[0] + '&r=' + Date.now(); }, 1200); return; }
@@ -439,6 +475,8 @@ function render() {
   const lp = lastPick();
   if (S.data && lp && !totals().b) h += `<button class="again" data-again>${esc(L.again(lp.d, lp.b))}</button>`;
   if (S.data && S.data.stale) h += `<div class="stl">⚠ ${esc(L.stale)}<b>${esc(L.staleSub)}</b></div>`;
+  else if (saleOn()) h += `<div class="sale">${esc(L.saleTill(saleTime(S.data.sale.e)))}</div>`;
+  armSale();
   if (!S.data) {
     h += `<div class="msg">${esc(S.stopped ? L.stop : S.err ? L.fail : L.load)}</div>`;
   } else {
@@ -521,13 +559,13 @@ function renderSheet() {
   const L = t(), { b, s } = totals(), f = fx(s), kind = S.sheet;
   if (!b) { closeSheet(); return; }
   const rows = lines().map(l => { const k = key(l.i.id, l.v);
-    return `<div class="ln" data-ln="${k}"><div class="nm2">${esc(l.i.n + vlabel(l, S.lang))}<small class="yen" data-lp="${k}">${yen(l.p * l.n)}</small></div>${stepper(k)}<button class="rm" data-rm="${k}" aria-label="${esc(L.rm)}">✕</button></div>`; }).join('');
+    return `<div class="ln" data-ln="${k}"><div class="nm2">${esc(l.i.n + vlabel(l, S.lang))}<small class="yen" data-lp="${k}">${l.ask ? esc(L.ask) : yen(l.p * l.n)}</small></div>${stepper(k)}<button class="rm" data-rm="${k}" aria-label="${esc(L.rm)}">✕</button></div>`; }).join('');
   const wa = S.data && S.data.wa;
   const btn = kind === 'wa' ? `<button class="go wa" data-ok="wa">${esc(L.goWa)}</button>`
     : kind === 'dm' ? `<button class="go red" data-ok="dm">${esc(L.goDm)}</button>`
     : `<div class="two"><button class="go red" data-ok="dm">${esc(L.dm)}</button>${wa ? `<button class="go wa" data-ok="wa">${esc(L.wa)}</button>` : ''}</div>`;
   document.getElementById('sheetIn').innerHTML =
-    `<h3>${esc(L.chk)}</h3><div id="shRows">${rows}</div><div class="sum"><span id="shB">${esc(L.total)} · ${b} ${esc(L.box)}</span><b class="yen" id="shS">${yen(s)}</b></div><div class="fxl yen" id="shF">${f ? '≈ ' + f : ''}</div>` +
+    `<h3>${esc(L.chk)}</h3><div id="shRows">${rows}</div><div class="sum"><span id="shB">${esc(L.total)} · ${b} ${esc(L.box)}</span><b class="yen" id="shS">${yen(s)}</b></div><div class="fxl yen" id="shF">${f ? '≈ ' + f : ''}</div>${totals().a ? `<div class="fxl" id="shA">${esc(L.askSum)}</div>` : ''}` +
     `<button class="clr" data-clear>🗑 ${esc(L.clear)}</button>` +
     `<ul><li>${esc(L.n1)}</li><li>${esc(L.n2)}</li><li>${esc(L.n3)}</li></ul>` + btn +
     `<button class="x" data-close>${esc(L.back)}</button>` +
@@ -541,7 +579,7 @@ function refreshSheet(k) {
   if (!typing && (!q(k) || !row)) { renderSheet(); return; }
   const L = t(), { b, s } = totals(), f = fx(s);
   const l = lines().find(x => key(x.i.id, x.v) === k);
-  const lp = document.querySelector(`#sheetIn [data-lp="${k}"]`); if (lp) lp.textContent = l ? yen(l.p * l.n) : yen(0);
+  const lp = document.querySelector(`#sheetIn [data-lp="${k}"]`); if (lp) lp.textContent = l ? (l.ask ? L.ask : yen(l.p * l.n)) : yen(0);
   const e1 = document.getElementById('shB'); if (e1) e1.textContent = `${L.total} · ${b} ${L.box}`;
   const e2 = document.getElementById('shS'); if (e2) e2.textContent = yen(s);
   const e3 = document.getElementById('shF'); if (e3) e3.textContent = f ? '≈ ' + f : '';
