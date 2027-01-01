@@ -27,6 +27,8 @@ var PPO_HKTW = 'pokeparcel-hktw-shop';
   location.replace('https://jpboxorder.github.io/' + name + (rest ? '?' + rest : '') + location.hash);
 })();
 </script>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -156,6 +158,9 @@ body.empty{padding-bottom:30px}
 .toast button{margin-left:10px;border:0;background:#111;color:var(--gold);font-weight:900;border-radius:999px;padding:6px 12px;font-size:13px}
 .bar .fr{border:1px solid var(--line);background:none;color:var(--sub);height:30px!important;font-size:12.5px!important;font-weight:700!important;border-radius:999px!important;padding:0 10px;margin-top:4px}
 body.stale .yen,body.stale .ptag,body.stale .c .pr,body.stale .sg .pr,body.stale .fx,body.stale .sheet .sum,body.stale .sheet .fxl,body.stale .ln .nm2 small{visibility:hidden}
+/* 1/1 前に開いた端末：一覧と写真を先に出し、3時間より前の値段は新しい値段が来るまで隠す */
+body.pend .yen,body.pend .ptag,body.pend .c .pr,body.pend .sg .pr,body.pend .fx,body.pend .sheet .sum,body.pend .sheet .fxl,body.pend .ln .nm2 small{visibility:hidden}
+.upd{color:var(--gold)}
 .stl{margin:10px 16px 0;padding:10px 12px;border:1.5px solid var(--red);border-radius:10px;color:var(--txt);font-weight:700;font-size:13.5px;line-height:1.55}
 .stl b{display:block;font-size:12px;font-weight:400;color:var(--sub)}
 .sale{margin:10px 16px 0;padding:10px 12px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;font-size:14px;text-align:center;letter-spacing:.02em}
@@ -255,7 +260,7 @@ const store = (() => {
 // ===== 言葉 =====
 const T = {
   ko: {
-    sub: '일본판 미개봉 BOX · Japan → Worldwide', h1: '주문표 · ORDER', asof: '가격 기준',
+    sub: '일본판 미개봉 BOX · Japan → Worldwide', h1: '주문표 · ORDER', asof: '가격 기준', upd: '가격 업데이트 중…', 
     s1: '＋로 선택', s2: '내용 확인', s3: 'DM에 붙여넣기',
     fs: 'FLASH SALE', fsH: '기간 한정 가격', rec: '추천', recH: '지금 추천 BOX', poke: '포켓몬', op: '원피스', etc: '그 외',
     yes: '슈링크 있음', no: '슈링크 없음', box: '박스', items: '상품가',
@@ -270,7 +275,7 @@ const T = {
     fxline: v => `≈ ${v} (결제는 엔화 기준 · 참고용)`, pline: t => `가격 기준 ${t} · 견적 시 바뀔 수 있어요`
   },
   en: {
-    sub: 'Sealed Japanese BOX · Japan → Worldwide', h1: 'ORDER LIST', asof: 'Prices as of',
+    sub: 'Sealed Japanese BOX · Japan → Worldwide', h1: 'ORDER LIST', asof: 'Prices as of', upd: 'Updating prices…', 
     s1: 'Tap ＋ to pick', s2: 'Check', s3: 'Paste in our chat',
     fs: 'FLASH SALE', fsH: 'Limited-time prices', rec: 'PICK', recH: 'Recommended', poke: 'Pokémon', op: 'ONE PIECE', etc: 'Others',
     yes: 'With shrink', no: 'No shrink', box: 'boxes', items: 'items',
@@ -285,7 +290,7 @@ const T = {
     fxline: v => `≈ ${v} (charged in JPY · estimate)`, pline: t => `Prices as of ${t} JST · may change at quote`
   },
   ja: {
-    sub: '日本の未開封BOX · Japan → Worldwide', h1: '注文表 · ORDER', asof: '価格の時刻',
+    sub: '日本の未開封BOX · Japan → Worldwide', h1: '注文表 · ORDER', asof: '価格の時刻', upd: '値段を更新中…', 
     s1: '＋で選ぶ', s2: '内容を確認', s3: 'DMに貼る',
     fs: 'FLASH SALE', fsH: '期間限定の価格', rec: 'おすすめ', recH: 'いまのおすすめBOX', poke: 'ポケモン', op: 'ワンピース', etc: 'その他',
     yes: 'シュリンクあり', no: 'シュリンクなし', box: '箱', items: '商品代',
@@ -300,7 +305,7 @@ const T = {
     fxline: v => `≈ ${v}（お支払いは円で計算・目安）`, pline: t => `価格の時刻 ${t}・お見積もりで変わることがあります`
   },
   zh: {
-    sub: '日版未拆封 BOX · Japan → Worldwide', h1: '訂購表 · ORDER', asof: '價格時間',
+    sub: '日版未拆封 BOX · Japan → Worldwide', h1: '訂購表 · ORDER', asof: '價格時間', upd: '價格更新中…', 
     s1: '按＋選擇', s2: '確認', s3: '貼到私訊',
     fs: 'FLASH SALE', fsH: '限時特價', rec: '推薦', recH: '本日推薦 BOX', poke: '寶可夢', op: '航海王', etc: '其他',
     yes: '有膜', no: '無膜', box: '盒', items: '商品價',
@@ -315,7 +320,7 @@ const T = {
     fxline: v => `≈ ${v}（以日圓計價 · 僅供參考）`, pline: t => `價格時間 ${t} · 報價時可能變動`
   },
   it: {
-    sub: 'BOX giapponesi sigillati · Japan → Worldwide', h1: 'LISTA ORDINE', asof: 'Prezzi aggiornati al',
+    sub: 'BOX giapponesi sigillati · Japan → Worldwide', h1: 'LISTA ORDINE', asof: 'Prezzi aggiornati al', upd: 'Aggiornamento prezzi…', 
     s1: 'Tocca ＋ per scegliere', s2: 'Controlla', s3: 'Incolla in chat',
     fs: 'FLASH SALE', fsH: 'Prezzi a tempo limitato', rec: 'TOP', recH: 'Consigliati', poke: 'Pokémon', op: 'ONE PIECE', etc: 'Altro',
     yes: 'Con pellicola', no: 'Senza pellicola', box: 'box', items: 'articoli',
@@ -453,9 +458,13 @@ async function load() {
     const d = await res.json();
     if (!d || !d.items || !d.items.length) throw new Error('empty');
     S.data = norm(d);
+    try { store.setItem(SNAP, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
   } catch (e) {
-    S.data = null; S.err = String(e && e.message || e);
+    S.err = String(e && e.message || e);
+    // 前回の値段を出していたとき：読めなかったら値段を隠して「DMで確認」にする（古い値段を見せたままにしない）
+    if (S.snap && S.data) { S.data.stale = true; } else S.data = null;
   }
+  S.snap = false; S.pend = false;
   // 販売員のサイト（PPO_PATH_SHOP）で店の名前がないとき：だれの店でもないので値段を出さない
   if (window.PPO_PATH_SHOP && !S.shopId && !S.pv && !ownMark) { S.data = null; S.err = 'shop'; }
   if (shopP) {
@@ -628,7 +637,8 @@ function render() {
     : (S.shopId || S.pv) ? `<div><b>&nbsp;</b>` : `<img src="logo.png" alt=""><div><b>PokeParcel JP</b>`;
   if (!S.shop && !S.shopId && !S.pv) document.title = 'PokeParcel JP · Order list';
   document.body.classList.toggle('stale', !!(S.data && S.data.stale));
-  let h = `<div class="top">${brand}<span>${esc(L.sub)}</span></div><h1>${esc(L.h1)}<small>${S.data && S.data.at ? esc(L.asof + ' ' + S.data.at + (S.lang === 'en' ? ' JST' : '')) : ''}</small></h1></div>`;
+  document.body.classList.toggle('pend', !!(S.snap && S.pend));
+  let h = `<div class="top">${brand}<span>${esc(L.sub)}</span></div><h1>${esc(L.h1)}<small>${S.snap ? `<span class="upd">${esc(L.upd)}</span>` : S.data && S.data.at ? esc(L.asof + ' ' + S.data.at + (S.lang === 'en' ? ' JST' : '')) : ''}</small></h1></div>`;
   h += `<div class="steps"><div><i>1</i>${esc(L.s1)}</div><div><i>2</i>${esc(L.s2)}</div><div><i>3</i>${esc(L.s3)}</div></div>`;
   const lp = lastPick();
   if (S.data && lp && !totals().n) h += `<button class="again" data-again>${esc(L.again(lp.d, lp.b))}</button>`;
@@ -823,6 +833,17 @@ document.addEventListener('focusout', e => { if (e.target.matches && e.target.ma
 document.getElementById('q').addEventListener('input', applyFind);
 document.getElementById('cur').addEventListener('change', e => { S.cur = e.target.value; store.setItem('ppo_cur', S.cur); render(); });
 loadCart();
+// 1/1 前に開いた端末：前回の一覧と写真をすぐ出す。値段は3時間以内ならそのまま、より前なら「更新中」で隠す。30日より前は使わない
+const SNAP = 'ppo_snap';
+if (!S.pv && !(window.PPO_PATH_SHOP && !S.shopId && !ownMark)) {
+  try {
+    const o = JSON.parse(store.getItem(SNAP) || 'null'), age = o && o.t ? Date.now() - o.t : -1;
+    if (o && o.d && o.d.items && o.d.items.length && age >= 0 && age < 30 * 864e5) {
+      S.data = norm(o.d); S.data.stale = false; S.snap = true; S.pend = age > 3 * 3600e3;
+      if (S.shop) { S.data.wa = S.shop.wa; S.data.ig = S.shop.ig; } else if (S.shopId) { S.data.wa = ''; S.data.ig = ''; }   // 店の宛先を読むまで有吉さんの番号を出さない
+    }
+  } catch (e) {}
+}
 render();
 load();
 // テスト用に外から見えるようにする
