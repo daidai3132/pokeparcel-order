@@ -212,7 +212,14 @@ s.was{color:var(--sub);font-weight:400;font-size:.82em;margin-right:6px;text-dec
 <script>
 // どこかで止まって何も出ないとき：真っ黒のままにせず、DMで注文できる案内を出す（12/31）
 (function () {
-  function show() {
+  var why = '';
+  // スクショ1枚で原因が分かるように：止まった理由の番号・行・ブラウザ名（画面に出すだけ。どこにも送らない）
+  function browser() {
+    var u = navigator.userAgent || '', m, list = [['KAKAOTALK', /KAKAOTALK\/?([\d.]*)/], ['Instagram', /Instagram ([\d]+)/], ['Whale', /Whale\/(\d+)/], ['Samsung', /SamsungBrowser\/(\d+)/], ['Edge', /Edg[eA]?\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /Firefox\/(\d+)/], ['Chrome', /Chrom(?:e|ium)\/(\d+)/], ['Safari', /Version\/(\d+[.\d]*).*Safari/], ['IE', /(?:MSIE |rv:)(\d+).*like Gecko|MSIE (\d+)/]];
+    for (var i = 0; i < list.length; i++) { m = u.match(list[i][1]); if (m) return list[i][0] + ' ' + (m[1] || m[2] || ''); }
+    return u.slice(0, 60);
+  }
+  function show(code) {
     var r = document.getElementById('root');
     if (!r || r.children.length || document.getElementById('ppoFail')) return;
     var ig = (window.PPO && PPO.ig) || 'pokeparceljp';
@@ -221,11 +228,19 @@ s.was{color:var(--sub);font-weight:400;font-size:.82em;margin-right:6px;text-dec
     d.style.cssText = 'margin:40px 20px;padding:20px;border:1px solid #5a4a20;border-radius:14px;background:#14120d;color:#fff;font:16px/1.6 sans-serif;text-align:center';
     d.innerHTML = '\uD398\uC774\uC9C0\uB97C \uC5F4 \uC218 \uC5C6\uC5B4\uC694. Instagram DM\uC73C\uB85C \uC8FC\uBB38\uD574 \uC8FC\uC138\uC694.<br>Could not load this page. Please order by Instagram DM.<br><br>' +
       '<a style="display:inline-block;padding:12px 20px;border-radius:999px;background:#f2c14e;color:#111;font-weight:900;text-decoration:none" href="https://ig.me/m/' + encodeURIComponent(ig) + '">Instagram DM</a>' +
-      '<br><br><a style="color:#cfc8b8" href="javascript:location.reload()">\u21BB Reload</a>';
+      '<br><br><a style="color:#cfc8b8" href="javascript:location.reload()">\u21BB Reload</a>' +
+      '<div id="ppoCode" style="margin-top:14px;font-size:11px;color:#8a8478;word-break:break-all"></div>';
     r.appendChild(d);
+    document.getElementById('ppoCode').textContent = code + ' \u00B7 ' + browser();
   }
-  window.addEventListener('error', function () { setTimeout(show, 0); });
-  window.addEventListener('load', function () { setTimeout(show, 15000); });
+  window.addEventListener('error', function (e) {
+    if (!e || !e.message || why) return;
+    var msg = String(e.message);
+    var kind = /syntax|unexpected|expected|reserved|invalid or unexpected/i.test(msg) ? 'E-SYNTAX' : /storage|security/i.test(msg) ? 'E-STORE' : /not defined|undefined|null|is not a function/i.test(msg) ? 'E-OLD' : 'E-JS';
+    why = kind + ' L' + (e.lineno || 0) + ' ' + msg.replace(/^Uncaught\s*/, '').slice(0, 50);
+    setTimeout(function () { show(why); }, 0);
+  });
+  window.addEventListener('load', function () { setTimeout(function () { show(why || 'E-TIME'); }, 15000); });
 })();
 </script>
 <script>
